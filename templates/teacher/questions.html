@@ -4,12 +4,12 @@
 {% block content %}
   <div class="exam-head">
     <h1 class="page-title">Savollar bazasi</h1>
-    <a class="btn btn-primary" href="{% url 'teacher_question_upload' %}">Excel dan yuklash</a>
+    <a class="btn btn-primary" href="{% url 'teacher_question_upload' %}">Excel dan yuklaş</a>
   </div>
 
   <form method="get" class="filter-row">
     <select name="group" onchange="this.form.submit()">
-      <option value="">Barcha guruhlar</option>
+      <option value="">Barça guruhlar</option>
       {% for g in groups %}
         <option value="{{ g.id }}" {% if selected == g.id|stringformat:"s" %}selected{% endif %}>{{ g.name }}</option>
       {% endfor %}
@@ -27,13 +27,13 @@
         <td>{% for g in q.my_groups %}<span class="badge">{{ g.name }}</span> {% endfor %}</td>
         <td>
           <form method="post" action="{% url 'teacher_question_remove' q.id %}" class="inline-form"
-                onsubmit="return confirm('Savol guruhdan chiqarilsinmi?')">{% csrf_token %}
-            <button class="btn btn-outline" type="submit">Guruhdan chiqarish</button>
+                onsubmit="return confirm('Savol guruhdan çiqarilsinmi?')">{% csrf_token %}
+            <button class="btn btn-outline" type="submit">Guruhdan çiqariş</button>
           </form>
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5">Sizning guruhlaringizga biriktirilgan savol yo'q. Excel dan yuklang.</td></tr>
+      <tr><td colspan="5">Sizning guruhlaringizga biriktirilgan savol yöq. Excel dan yuklang.</td></tr>
       {% endfor %}
     </table>
   </div>

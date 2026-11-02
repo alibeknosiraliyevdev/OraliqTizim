@@ -26,7 +26,7 @@
 
   // Har savol uchun javob bitta matn sifatida saqlanadi: har bir qator = alohida band
   const state = D.questions.map(q => ({
-    id: q.id, text: q.text, version: q.version,
+    id: q.id, text: q.text, version: q.version, maxScore: q.maxScore,
     answer: q.items.join('\n'),
   }));
 
@@ -110,7 +110,7 @@
     if (locked) return;
     hideContent();                                              // savollar vaqtincha yashiriladi
     try { navigator.clipboard.writeText(' '); } catch (e) { /* ruxsat yo'q */ }
-    say(t('screenshot_blocked', 'Skrinshot taqiqlangan!'));
+    say(t('screenshot_blocked', 'Skrinşot taqiqlangan!'));
     report('screenshot', how);
     setTimeout(() => { if (!document.hidden && document.hasFocus()) showContent(); }, 3000);
   }
@@ -142,13 +142,12 @@
   window.addEventListener('afterprint', showContent);
 
   // ====================== Chizish ======================
-  // Har savol uchun bitta katta maydon: har bir qator - alohida band, Enter - keyingi qator
+  // Har savol uchun bitta katta maydon: javob erkin matn, Enter - oddiy yangi qator (band emas)
   function toItems(text) {
-    return text.split('\n').map(s => s.trim()).filter(Boolean);
+    const v = text.trim();
+    return v ? [v] : [];            // butun javob bitta matn sifatida yuboriladi
   }
-  function clamp(text) {
-    return text.split('\n').slice(0, D.maxItems).map(s => s.slice(0, D.maxChars)).join('\n');
-  }
+  function clamp(text) { return text.slice(0, D.maxChars); }
 
   function render() {
     qWrap.innerHTML = '';
@@ -158,7 +157,15 @@
 
       const head = document.createElement('div');
       head.className = 'card-header';
-      head.textContent = (qi + 1) + '. ' + q.text;        // textContent: XSS yo'q
+      const title = document.createElement('span');
+      title.textContent = (qi + 1) + '. ' + q.text;        // textContent: XSS yo'q
+      head.appendChild(title);
+      if (q.maxScore) {
+        const pts = document.createElement('span');
+        pts.className = 'q-points';
+        pts.textContent = q.maxScore + ' ' + t('points_word', 'ball');
+        head.appendChild(pts);
+      }
       card.appendChild(head);
 
       const body = document.createElement('div');
@@ -166,7 +173,7 @@
 
       const ta = document.createElement('textarea');
       ta.className = 'answer-area';
-      ta.rows = 8;
+      ta.rows = 10;
       ta.value = q.answer;
       ta.placeholder = UI.placeholder;
       ta.disabled = locked;
@@ -177,18 +184,10 @@
       const cnt = document.createElement('div');
       cnt.className = 'muted counter';
       const refresh = () => {
-        const hint = locked ? '' : t('hint', 'Har bir qator - alohida band. Enter - keyingi qator.') + '  \u00b7  ';
-        cnt.textContent = hint + toItems(q.answer).length + '/' + D.maxItems + ' ' + UI.items;
+        cnt.textContent = q.answer.length + '/' + D.maxChars + ' ' + t('chars_word', 'belgi');
       };
       refresh();
 
-      ta.addEventListener('keydown', e => {
-        // Band soni chegarasiga yetganda yangi qator ochilmaydi
-        if (e.key === 'Enter' && !e.isComposing && ta.value.split('\n').length >= D.maxItems) {
-          e.preventDefault();
-          say(t('max_items_msg', 'Band soni chegarasiga yetdingiz'));
-        }
-      });
       ta.addEventListener('input', () => {
         const fixed = clamp(ta.value);
         if (fixed !== ta.value) {
@@ -304,7 +303,7 @@
       overlay.style.display = 'flex';
       overlay.innerHTML = '';
       const a = document.createElement('div');
-      a.textContent = t('lock_title', 'Imtihon oynasidan chiqdingiz!');
+      a.textContent = t('lock_title', 'Imtihon oynasidan çiqdingiz!');
       const b = document.createElement('div');
       b.textContent = t('lock_wait', 'Ekran qulflandi. Qolgan vaqt:') + ' ' + left + ' s';
       overlay.append(a, b);

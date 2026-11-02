@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Savollarni yuklash · OraliqTizim{% endblock %}
+{% block title %}Savollarni yuklaş · OraliqTizim{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
-  <h1 class="page-title">Savollarni Excel dan yuklash</h1>
+  <h1 class="page-title">Savollarni Excel dan yuklaş</h1>
   {% if not has_groups %}
-    <div class="banner">Sizga guruh biriktirilmagan. Administrator bilan bog'laning.</div>
+    <div class="banner">Sizga guruh biriktirilmagan. Administrator bilan boğlaning.</div>
   {% else %}
   <div class="card"><div class="card-body">
     <p class="muted">Ustunlar: <b>matn_uz</b> (majburiy), matn_ru, matn_en, mavzu,
-       qiyinlik (oson / o'rta / qiyin), faol (ha / yo'q). Birinchi qator sarlavha bo'lsin.
-       Javoblarni yozish shart emas: talaba javobini AI o'zi tekshiradi, siz esa natijani tasdiqlaysiz.</p>
+       qiyinlik (oson / örta / qiyin), faol (ha / yöq). Birinçi qator sarlavha bölsin.
+       Javoblarni yoziş şart emas: talaba javobini AI özi tekşiradi, siz esa natijani tasdiqlaysiz.</p>
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
         <p>{{ form.batch_name.label }}<br>{{ form.batch_name }}<br>
@@ -19,8 +19,8 @@
             {{ form.groups }}{{ form.groups.errors }}
         </div>
       <p>{{ form.file.label }}<br>{{ form.file }}{{ form.file.errors }}</p>
-      <button class="btn btn-primary" type="submit">Yuklash</button>
-      <a class="btn btn-outline" href="{% url 'teacher_questions' %}">Bekor qilish</a>
+      <button class="btn btn-primary" type="submit">Yuklaş</button>
+      <a class="btn btn-outline" href="{% url 'teacher_questions' %}">Bekor qiliş</a>
     </form>
   </div></div>
   {% endif %}

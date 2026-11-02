@@ -6,7 +6,7 @@ from django.conf import settings
 class User(AbstractUser):
     class Role(models.TextChoices):
         STUDENT = 'student', 'Talaba'
-        TEACHER = 'teacher', "O'qituvchi"
+        TEACHER = 'teacher', "Öqituvchi"
         ADMIN = 'admin', 'Admin'
 
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.STUDENT)
@@ -24,8 +24,8 @@ class User(AbstractUser):
         super().save(*args, **kwargs)
 
     class Meta:
-        verbose_name = "Foydalanuvchi"
-        verbose_name_plural= 'Foydalanuvchilar'
+        verbose_name = "Foydalanuvçi"
+        verbose_name_plural= 'Foydalanuvçilar'
 
     def __str__(self):
         return f"{self.get_full_name() or self.username} ({self.get_role_display()})"
@@ -34,7 +34,7 @@ class StudentGroup(models.Model):
     name = models.CharField("Guruh", max_length=50, unique=True)
     teacher = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
-        related_name='teaching_groups', verbose_name="O'qituvchi",
+        related_name='teaching_groups', verbose_name="Öqituvchi",
         limit_choices_to={'role__in': ['teacher', 'admin']},
     )
 

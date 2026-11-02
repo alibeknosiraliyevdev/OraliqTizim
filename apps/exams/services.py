@@ -44,9 +44,11 @@ def get_or_start_attempt(student, exam):
                 f"Guruh uchun faol savollar {len(ids)} ta, kerak: {exam.questions_count} ta")
         chosen = random.sample(ids, exam.questions_count)
         attempt.questions.set(chosen)
-        Answer.objects.bulk_create(
-            [Answer(attempt=attempt, question_id=qid) for qid in chosen]
-        )
+        weights = exam.slot_scores()
+        Answer.objects.bulk_create([
+            Answer(attempt=attempt, question_id=qid, max_score=weights[i])
+            for i, qid in enumerate(chosen)
+        ])
     return attempt, created
 
 
@@ -81,7 +83,7 @@ def validate_items(exam, items):
 def save_answer(attempt, question_id, items, client_version):
     """Qaytaradi: ('ok', yangi_versiya) | ('closed', None) | ('conflict', None)."""
     attempt = finalize_if_expired(attempt)
-    if attempt.status != Attempt.Status.DRAFT:
+    if attempt.status != Attempt.Status.DRAFT or not attempt.exam.is_active:
         return 'closed', None
     cleaned = validate_items(attempt.exam, items)
     # Versiya va holat tekshiruvi bitta atomik UPDATE ichida (Therac-25 chorasi)

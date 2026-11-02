@@ -291,3 +291,7 @@ table.table { width: 100%; border-collapse: collapse; }
   width: 100%; max-width: 420px; padding: 9px 12px; border: 1px solid #cfd4e2;
   border-radius: 4px; font: inherit; }
 .form-grid label { display: block; margin-bottom: 4px; color: var(--muted); }
+.ans-text { white-space: pre-wrap; background: #f8f9fc; border: 1px solid var(--border);
+  border-radius: 4px; padding: 10px 12px; margin: 6px 0 12px; line-height: 1.6; }
+.card-header { display: flex; justify-content: space-between; gap: 12px; }
+.q-points { white-space: nowrap; color: var(--muted); font-weight: 600; }

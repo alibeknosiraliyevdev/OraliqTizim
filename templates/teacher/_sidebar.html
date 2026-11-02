@@ -3,4 +3,4 @@
 <a href="{% url 'teacher_questions' %}"
    class="{% if 'question' in request.resolver_match.url_name %}active{% endif %}">Savollar bazasi</a>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}
-  <button type="submit" class="linklike">Chiqish</button></form>
+  <button type="submit" class="linklike">Çiqiş</button></form>

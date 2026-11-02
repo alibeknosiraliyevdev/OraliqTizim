@@ -13,7 +13,7 @@ from .models import AiReview, Answer, Attempt
 logger = logging.getLogger(__name__)
 
 SYSTEM = """Sen universitet o'qituvchisiga yordam beruvchi baholash yordamchisisan.
-Senga savollar va talabaning ro'yxat shaklidagi javobi JSON ko'rinishida beriladi. Etalon javob berilmaydi.
+Senga savollar va talabaning matn shaklidagi javobi JSON ko'rinishida beriladi. Etalon javob berilmaydi.
 Har bir savol uchun avval to'g'ri javobning asosiy elementlarini o'zing aniqla, keyin talaba javobini shularga solishtirib, 0 dan max_score gacha ball qo'y va qisqa (1-2 gap) izoh yoz.
 Qoidalar:
 1) Ball javobning to'g'riligi va to'liqligiga qarab beriladi: asosiy g'oyalarning qanchasi to'g'ri va aniq yozilgan.
@@ -84,10 +84,9 @@ def _call_gemini(payload):
 
 def review_attempt(attempt_id, force=False):
     attempt = Attempt.objects.select_related('exam').get(pk=attempt_id)
-    max_score = attempt.exam.question_max_score
     todo, payload = [], []
 
-    for a in attempt.answers.select_related('question', 'ai_review'):
+    for a in attempt.answers.select_related('question', 'ai_review', 'attempt__exam'):
         rev = getattr(a, 'ai_review', None) or AiReview.objects.create(answer=a)
         if rev.status == AiReview.Status.DONE and not force:
             continue
@@ -101,7 +100,8 @@ def review_attempt(attempt_id, force=False):
             'answer_id': a.id,
             'question': a.question.text_uz,
             'reference_answer': a.question.reference_answer or None,
-            'max_score': float(max_score),
+            'max_score': float(a.limit),
+            'student_answer': '\n'.join(a.items),
             'student_answer': a.items,
         })
     if not todo:
@@ -121,7 +121,7 @@ def review_attempt(attempt_id, force=False):
         r = by_id.get(a.id)
         try:
             score = Decimal(str(r['score']))
-            score = min(max(score, Decimal('0')), Decimal(max_score))      # chegaradan chiqmasin
+            score = min(max(score, Decimal('0')), Decimal(a.limit))      # chegaradan chiqmasin
             rev.suggested_score = score.quantize(Decimal('0.01'))
             rev.feedback = str(r.get('feedback', ''))[:1000]
             rev.status, rev.model_name = AiReview.Status.DONE, settings.AI_MODEL

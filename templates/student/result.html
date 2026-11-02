@@ -8,7 +8,7 @@
     <div class="stat-card green">
       <div class="label">{{ ui.total_score }}</div>
       <div class="value">
-        {% if complete %}{{ total|floatformat:"-2" }} / {{ exam.max_total|floatformat:"-2" }}
+        {% if complete %}{{ total|floatformat:"-2" }} / {{ max_total|floatformat:"-2" }}
         {% else %}{{ ui.pending_grade }}{% endif %}
       </div>
     </div>
@@ -16,14 +16,15 @@
 
   {% for r in rows %}
   <div class="card">
-    <div class="card-header">{{ forloop.counter }}. {{ r.text }}</div>
+    <div class="card-header">
+      <span>{{ forloop.counter }}. {{ r.text }}</span>
+      <span class="q-points">{{ r.limit|floatformat:"-2" }} {{ ui.points_word }}</span>
+    </div>
     <div class="card-body">
       <p class="muted">{{ ui.your_answer }}</p>
-      <ol class="ans-list">
-        {% for it in r.items %}<li>{{ it }}</li>{% empty %}<li class="muted">–</li>{% endfor %}
-      </ol>
+      {% for it in r.items %}<div class="ans-text">{{ it }}</div>{% empty %}<p class="muted">–</p>{% endfor %}
       {% if r.grade %}
-        <p><b>{{ ui.score }}: {{ r.grade.score|floatformat:"-2" }} / {{ exam.question_max_score|floatformat:"-2" }}</b></p>
+        <p><b>{{ ui.score }}: {{ r.grade.score|floatformat:"-2" }} / {{ r.limit|floatformat:"-2" }}</b></p>
         {% if r.grade.comment %}<p><span class="muted">{{ ui.comment }}:</span> {{ r.grade.comment }}</p>{% endif %}
       {% else %}
         <p class="muted">{{ ui.pending_grade }}</p>

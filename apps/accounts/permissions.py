@@ -11,7 +11,7 @@ def teacher_required(view):
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if request.user.role not in ('teacher', 'admin'):
-            return HttpResponseForbidden("Faqat o'qituvchilar uchun")
+            return HttpResponseForbidden("Faqat öqituvçilar uçun")
         return view(request, *args, **kwargs)
     return wrapper
 

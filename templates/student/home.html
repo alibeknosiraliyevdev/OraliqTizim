@@ -22,17 +22,17 @@
         <td>{{ r.exam.title }}</td>
         <td>{{ r.exam.duration_min }}</td>
         <td>
-          {% if not r.attempt %}<span class="badge">{{ ui.not_started }}</span>{% endif %}
-          {% if r.attempt and r.attempt.status == 'draft' %}<span class="badge">{{ ui.draft }}</span>{% endif %}
           {% if r.attempt and r.attempt.status == 'submitted' %}
             {% if r.done %}<b>{{ r.attempt.total|floatformat:"-2" }} / {{ r.exam.max_total|floatformat:"-2" }}</b>
             {% else %}<span class="badge">{{ ui.pending_grade }}</span>{% endif %}
-          {% endif %}
+          {% elif not r.exam.is_active %}<span class="badge">{{ ui.exam_closed_badge }}</span>
+          {% elif r.attempt %}<span class="badge">{{ ui.draft }}</span>
+          {% else %}<span class="badge">{{ ui.not_started }}</span>{% endif %}
         </td>
         <td>
           {% if r.attempt and r.attempt.status == 'submitted' %}
             <a class="btn btn-outline" href="{% url 'student_result' r.exam.id %}">{{ ui.view_result }}</a>
-          {% else %}
+          {% elif r.exam.is_active %}
             <a class="btn btn-primary" href="{% url 'student_exam' r.exam.id %}">
               {% if r.attempt %}{{ ui.continue }}{% else %}{{ ui.start }}{% endif %}</a>
           {% endif %}

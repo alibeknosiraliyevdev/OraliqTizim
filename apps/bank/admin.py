@@ -15,9 +15,9 @@ class ExcelImportForm(forms.Form):
     def clean_file(self):
         f = self.cleaned_data['file']
         if not f.name.lower().endswith('.xlsx'):
-            raise forms.ValidationError("Faqat .xlsx fayl yuklash mumkin.")
+            raise forms.ValidationError("Faqat .xlsx fayl yuklaş mumkin.")
         if f.size > 2 * 1024 * 1024:
-            raise forms.ValidationError("Fayl 2 MB dan katta bo'lmasligi kerak.")
+            raise forms.ValidationError("Fayl 2 MB dan katta bölmasligi kerak.")
         return f
 
 

@@ -1,0 +1,114 @@
+/* Login sahifasi: ikki qismli dizayn */
+body.login-split {
+  display: flex;
+  min-height: 100vh;
+  background: #fff;
+}
+
+/* ---------- Chap qism ---------- */
+.login-art {
+  flex: 1;
+  background: var(--navy-dark, #1b2a5e);
+  background: #1e2d5f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.login-art img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* ---------- O'ng qism ---------- */
+.login-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 16px;
+  background: #fff;
+}
+.login-main {
+  flex: 1;
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-uni { text-align: center; margin-bottom: 28px; }
+.login-uni-name {
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.login-logo { width: 62px; height: 62px; object-fit: contain; margin-top: 8px; }
+
+.login-title {
+  margin: 0 0 22px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .2px;
+}
+
+/* ---------- Forma ---------- */
+.login-form label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: var(--text);
+}
+.login-form input[type=text],
+.login-form input[type=password] {
+  background: #e8f0fe;
+  border: 1px solid #cfd4e2;
+  height: 34px;
+  padding: 6px 10px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.pw-wrap { display: flex; margin-bottom: 14px; }
+.pw-wrap input[type=password],
+.pw-wrap input[type=text] {
+  margin-bottom: 0;
+  border-radius: 4px 0 0 4px;
+  border-right: 0;
+}
+.pw-toggle {
+  width: 36px;
+  flex: none;
+  background: #fff;
+  border: 1px solid #cfd4e2;
+  border-radius: 0 4px 4px 0;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pw-toggle:hover { color: var(--navy); }
+
+.login-submit {
+  width: 100%;
+  height: 34px;
+  background: #1e2d5f;
+  font-size: 12px;
+}
+.login-form .err { margin: 0 0 12px; font-size: 12px; }
+
+.login-copy { font-size: 10px; color: #444; text-align: center; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+  .login-art { display: none; }
+  .login-main { max-width: 320px; }
+}

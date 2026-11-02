@@ -16,20 +16,20 @@
         <td>
           {% for b in e.batches.all %}<span class="badge">{{ b.name }}</span> {% endfor %}
           {% for t in e.topics %}<span class="badge">{{ t }}</span> {% endfor %}
-          {% if not e.batches.all and not e.topics %}Guruhning barcha savollari{% endif %}
+          {% if not e.batches.all and not e.topics %}Guruhning barça savollari{% endif %}
         </td>
         <td>{{ e.duration_min }} daq. · {{ e.questions_count }} savol · {{ e.question_max_score }} ball</td>
         <td>{% if e.is_active %}Faol{% else %}Yopiq{% endif %}</td>
         <td>
           <a class="btn btn-primary" href="{% url 'teacher_attempts' e.id %}">Natijalar</a>
-          <a class="btn btn-outline" href="{% url 'teacher_violations' e.id %}">Qoida buzilishlari</a>
+          <a class="btn btn-outline" href="{% url 'teacher_violations' e.id %}">Qoida buzilişlari</a>
           <form method="post" action="{% url 'teacher_exam_toggle' e.id %}" class="inline-form">{% csrf_token %}
-            <button class="btn btn-outline" type="submit">{% if e.is_active %}Yopish{% else %}Ochish{% endif %}</button>
+            <button class="btn btn-outline" type="submit">{% if e.is_active %}Yopiş{% else %}Oçiş{% endif %}</button>
           </form>
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="6">Hali oraliq yo'q. «Yangi oraliq» tugmasini bosing.</td></tr>
+      <tr><td colspan="6">Hali oraliq yöq. «Yangi oraliq» tugmasini bosing.</td></tr>
       {% endfor %}
     </table>
   </div>

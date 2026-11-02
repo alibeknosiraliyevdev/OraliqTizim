@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-  <div class="card"><div class="card-body">{{ ui.no_questions }}</div></div>
+  <div class="card"><div class="card-body">
+    {% if closed %}{{ ui.exam_closed }}{% else %}{{ ui.no_questions }}{% endif %}
+  </div></div>
   <p><a href="{% url 'student_home' %}">← {{ ui.my_exams }}</a></p>
 {% endblock %}

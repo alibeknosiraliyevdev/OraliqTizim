@@ -33,9 +33,11 @@ def get_lang(request):
     return request.session.get('lang', 'uz')
 
 def student_exams(user):
-    if not user.group_id:                
+    """Guruhning barcha oraliqlari (yopilganlari ham: natijani ko'rish uchun)."""
+    if not user.group_id:
         return Exam.objects.none()
-    return Exam.objects.filter(is_active=True, groups=user.group_id)
+    return Exam.objects.filter(groups=user.group_id)
+
 
 @student_required
 def student_home(request):
@@ -45,7 +47,7 @@ def student_home(request):
         .annotate(graded=Count('answers__grade'), total=Sum('answers__grade__score'))
     }
     rows, got, maxsum = [], 0, 0
-    for e in student_exams(request.user):
+    for e in student_exams(request.user).order_by('-created_at'):
         a = attempts.get(e.id)
         done = bool(a and a.status == Attempt.Status.SUBMITTED and a.graded >= e.questions_count)
         if done:
@@ -60,36 +62,22 @@ def student_home(request):
 
 
 @student_required
-def student_result(request, exam_id):
-    lang = get_lang(request)
-    attempt = get_object_or_404(
-        Attempt.objects.select_related('exam'), student=request.user, exam_id=exam_id)
-    attempt = finalize_if_expired(attempt)
-    if attempt.status != Attempt.Status.SUBMITTED:
-        return redirect('student_exam', exam_id=exam_id)
-    rows = []
-    for a in attempt.answers.select_related('question', 'grade').order_by('id'):
-        rows.append({'text': a.question.get_text(lang), 'items': a.items,
-                     'grade': getattr(a, 'grade', None)})
-    graded = [r['grade'] for r in rows if r['grade']]
-    return render(request, 'student/result.html', {
-        'exam': attempt.exam, 'rows': rows,
-        'complete': len(graded) == len(rows) and bool(rows),
-        'total': sum(g.score for g in graded),
-        'ui': UI[lang], 'lang': lang,
-    })
-
-
-@student_required
 def student_exam(request, exam_id):
     lang = get_lang(request)
     exam = get_object_or_404(student_exams(request.user), pk=exam_id)
+    if not exam.is_active:                                  # ustoz yopgan
+        if Attempt.objects.filter(student=request.user, exam=exam).exists():
+            return redirect('student_result', exam_id=exam.id)
+        return render(request, 'student/error.html',
+                      {'ui': UI[lang], 'lang': lang, 'closed': True}, status=403)
     try:
         attempt, _ = get_or_start_attempt(request.user, exam)
     except NotEnoughQuestions:
         return render(request, 'student/error.html', {'ui': UI[lang], 'lang': lang}, status=503)
     attempt = finalize_if_expired(attempt)
-    answers = attempt.answers.select_related('question').order_by('id')
+    if attempt.status == Attempt.Status.SUBMITTED:
+        return redirect('student_result', exam_id=exam.id)
+    answers = attempt.answers.select_related('question', 'attempt__exam').order_by('id')
     remaining = max(0, int((attempt.deadline - timezone.now()).total_seconds()))
     data = {
         'status': attempt.status,
@@ -103,13 +91,35 @@ def student_exam(request, exam_id):
             'violation': reverse('api_violation', args=[exam.id]),
         },
         'questions': [
-            {'id': a.question_id, 'text': a.question.get_text(lang),
-             'items': a.items, 'version': a.version}
+            {'id': a.question_id, 'text': a.question.get_text(lang), 'items': a.items,
+             'version': a.version, 'maxScore': f'{a.limit.normalize():f}'}
             for a in answers
         ],
     }
     return render(request, 'student/exam.html',
                   {'exam': exam, 'data': data, 'ui': UI[lang], 'lang': lang})
+
+
+@student_required
+def student_result(request, exam_id):
+    lang = get_lang(request)
+    attempt = get_object_or_404(
+        Attempt.objects.select_related('exam'), student=request.user, exam_id=exam_id)
+    attempt = finalize_if_expired(attempt)
+    if attempt.status != Attempt.Status.SUBMITTED:
+        return redirect('student_exam', exam_id=exam_id)
+    rows = []
+    for a in attempt.answers.select_related('question', 'grade', 'attempt__exam').order_by('id'):
+        rows.append({'text': a.question.get_text(lang), 'items': a.items,
+                     'limit': a.limit, 'grade': getattr(a, 'grade', None)})
+    graded = [r['grade'] for r in rows if r['grade']]
+    return render(request, 'student/result.html', {
+        'exam': attempt.exam, 'rows': rows,
+        'complete': len(graded) == len(rows) and bool(rows),
+        'total': sum(g.score for g in graded),
+        'max_total': sum(r['limit'] for r in rows),
+        'ui': UI[lang], 'lang': lang,
+    })
 
 
 @student_required

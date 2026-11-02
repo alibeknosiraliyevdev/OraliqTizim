@@ -4,6 +4,7 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+from decimal import Decimal
 from apps.bank.models import Question
 from apps.base.models import BaseModel
 
@@ -13,7 +14,7 @@ class Exam(BaseModel):
     duration_min = models.PositiveSmallIntegerField("Davomiyligi (daqiqa)", default=40)
     questions_count = models.PositiveSmallIntegerField("Savollar soni", default=3)
     max_items = models.PositiveSmallIntegerField("Ro'yxatdagi maksimal band soni", default=10)
-    max_chars = models.PositiveSmallIntegerField("Bir bandning maksimal belgi soni", default=300)
+    max_chars = models.PositiveSmallIntegerField("Javobning maksimal belgi soni", default=2000)
     question_max_score = models.DecimalField(
         "Har savol uchun maksimal ball", max_digits=5, decimal_places=2, default=10)
     is_active = models.BooleanField("Faol", default=True)
@@ -25,10 +26,17 @@ class Exam(BaseModel):
     batches = models.ManyToManyField(
         'bank.QuestionBatch', related_name='exams', blank=True, verbose_name="Excel to'plamlar")
     topics = models.JSONField("Mavzular", default=list, blank=True)
+    score_distribution = models.JSONField("Savollar balli (tartib bo'yicha)", default=list, blank=True)
+
+    def slot_scores(self):
+        """Har savol o'rni (1-savol, 2-savol...) uchun maksimal ball."""
+        if self.score_distribution and len(self.score_distribution) == self.questions_count:
+            return [Decimal(str(x)) for x in self.score_distribution]
+        return [self.question_max_score] * self.questions_count
 
     @property
     def max_total(self):
-        return self.question_max_score * self.questions_count
+        return sum(self.slot_scores())
     
     class Meta:
         verbose_name = "Oraliq nazorat"
@@ -77,6 +85,12 @@ class Answer(BaseModel):
     question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name='answers')
     items = models.JSONField("Javob bandlari", default=list, blank=True)
     version = models.PositiveIntegerField(default=1)
+    max_score = models.DecimalField("Maksimal ball", max_digits=5, decimal_places=2, null=True, blank=True)
+
+    @property
+    def limit(self):
+        """Shu savol uchun maksimal ball (eski javoblarda oraliqdagi umumiy qiymat)."""
+        return self.max_score if self.max_score is not None else self.attempt.exam.question_max_score
 
     class Meta:
         verbose_name = "Javob"

@@ -6,19 +6,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kiriş · OraliqTizim</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
-<body class="login-page">
-  <div class="login-box card">
-    <div class="card-header">OraliqTizim</div>
-    <div class="card-body">
-      <form method="post">
+<body class="login-split">
+
+  <!-- Chap qism: rasm -->
+  <div class="login-art">
+    <img src="{% static 'img/login-illustration.png' %}" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <!-- O'ng qism: forma -->
+  <div class="login-side">
+    <div class="login-main">
+      <div class="login-uni">
+        <div class="login-uni-name">
+          Muhammad al-Xorazmiy nomidagi<br>
+          Toşkent axborot texnologiyalari<br>
+          universiteti
+        </div>
+        <img class="login-logo" src="{% static 'img/logo.png' %}" alt="Logo" onerror="this.style.display='none'">
+      </div>
+
+      <h1 class="login-title">Learning Management System</h1>
+
+      <form method="post" class="login-form">
         {% csrf_token %}
         {% if form.errors %}<p class="err">LMS ID yoki parol notöğri.</p>{% endif %}
-        <p><label>LMS ID<br>{{ form.username }}</label></p>
-        <p><label>Parol<br>{{ form.password }}</label></p>
-        <button class="btn btn-primary" type="submit">Kiriş</button>
+
+        <label for="{{ form.username.id_for_label }}">Login</label>
+        {{ form.username }}
+
+        <label for="{{ form.password.id_for_label }}">Parol</label>
+        <div class="pw-wrap">
+          {{ form.password }}
+          <button type="button" class="pw-toggle" id="pwToggle" aria-label="Parolni ko'rsatish">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <button class="btn btn-primary login-submit" type="submit">Kiriş</button>
       </form>
     </div>
+
+    <div class="login-copy">Copyright © 2021 of Tashkent University of Information Technologies</div>
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('pwToggle');
+      var input = document.querySelector('.pw-wrap input');
+      if (!btn || !input) return;
+      btn.addEventListener('click', function () {
+        input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    })();
+  </script>
 </body>
 </html>
