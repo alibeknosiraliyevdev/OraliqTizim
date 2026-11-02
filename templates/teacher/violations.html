@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
+{% block content %}
+  <h1 class="page-title">{{ exam.title }} <span>· qoida buzilişlari</span></h1>
+  <div class="card">
+    <table class="table">
+      <tr><th>Talaba</th><th>LMS ID</th><th>Holati</th><th>Buzilişlar</th><th></th></tr>
+      {% for a in attempts %}
+      <tr class="{% if a.v_count >= 5 %}row-danger{% elif a.v_count >= 1 %}row-warn{% endif %}">
+        <td>{{ a.student.get_full_name|default:a.student.username }}</td>
+        <td>{{ a.student.lms_id|default:"–" }}</td>
+        <td>{{ a.get_status_display }}</td>
+        <td>{{ a.v_count }}</td>
+        <td><a href="{% url 'teacher_violation_detail' a.id %}">Batafsil</a></td>
+      </tr>
+      {% empty %}<tr><td colspan="5">Hali uriniş yöq</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

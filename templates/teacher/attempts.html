@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }} · natijalar{% endblock %}
+{% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
+{% block content %}
+  <h1 class="page-title">{{ exam.title }} <span>· natijalar</span></h1>
+  <div class="card">
+    <table class="table">
+      <tr><th>Talaba</th><th>Guruh</th><th>LMS ID</th><th>Holati</th>
+          <th>AI</th><th>Baholangan</th><th>Jami ball</th><th></th></tr>
+      {% for a in attempts %}
+      <tr>
+        <td>{{ a.student.get_full_name|default:a.student.username }}</td>
+        <td>{{ a.student.group|default:"–" }}</td>
+        <td>{{ a.student.lms_id|default:"–" }}</td>
+        <td>{{ a.get_status_display }}</td>
+        <td>{% if ai_on and a.status == 'submitted' %}{{ a.ai_done }} / {{ exam.questions_count }}{% else %}–{% endif %}</td>
+        <td>{{ a.graded }} / {{ exam.questions_count }}</td>
+        <td>
+          {% if a.graded %}
+            {{ a.total|floatformat:"-2" }} / {{ max_total|floatformat:"-2" }}
+            {% if a.graded < exam.questions_count %}<span class="muted">(qisman)</span>{% endif %}
+          {% else %}–{% endif %}
+        </td>
+        <td>
+          {% if a.status == 'submitted' %}
+            <a class="btn btn-primary" href="{% url 'teacher_grade' a.id %}">
+              {% if a.graded %}Ko'rish{% else %}Baholash{% endif %}</a>
+          {% else %}<span class="muted">Topshirmagan</span>{% endif %}
+          <a href="{% url 'teacher_violation_detail' a.id %}">Buzilishlar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8">Sizning guruhingizda urinish yo'q</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

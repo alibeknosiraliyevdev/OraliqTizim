@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ exam.title }} · OraliqTizim{% endblock %}
+{% block sidebar %}{% include "student/_sidebar.html" %}{% endblock %}
+{% block content %}
+<div id="exam-root" data-csrf="{{ csrf_token }}">
+  <div class="exam-head">
+    <h1 class="page-title">{{ exam.title }}</h1>
+    <div class="exam-tools">
+      <span class="lang-switch">
+        <a href="?lang=uz" class="{% if lang == 'uz' %}on{% endif %}">UZ</a>
+        <a href="?lang=ru" class="{% if lang == 'ru' %}on{% endif %}">RU</a>
+        <a href="?lang=en" class="{% if lang == 'en' %}on{% endif %}">EN</a>
+      </span>
+      <span class="timer" title="{{ ui.time_left }}" id="timer">--:--</span>
+    </div>
+  </div>
+  <div id="banner" class="banner" hidden></div>
+  <div id="questions"></div>
+  <div class="exam-actions">
+    <span id="save-status" class="muted"></span>
+    <button type="button" class="btn btn-outline" id="btn-save">{{ ui.save }}</button>
+    <button type="button" class="btn btn-primary" id="btn-submit">{{ ui.submit }}</button>
+  </div>
+</div>
+{{ data|json_script:"exam-data" }}
+<script src="{% static 'js/exam.js' %}"></script>
+{% endblock %}

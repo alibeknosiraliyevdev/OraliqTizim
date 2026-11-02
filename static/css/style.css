@@ -1,0 +1,293 @@
+:root {
+  --navy: #1b2a5e;
+  --navy-dark: #15204a;
+  --navy-hover: #26397d;
+  --bg: #eef0f6;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --blue: #4f6bed;
+  --green: #2f9e6e;
+  --orange: #e0a21b;
+  --purple: #8b5cf6;
+  --red: #e0334c;
+  --sidebar-w: 250px;
+  --topbar-h: 72px;
+  --topbar-bg: #ededf1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Yuqori panel (butun kenglikda, sidebar ustida) ---------- */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--topbar-bg);
+  border-bottom: 1px solid #e0e2ea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+.topbar-left { display: flex; align-items: center; gap: 24px; }
+.uni-block { display: flex; align-items: center; gap: 12px; }
+.brand-logo { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.uni-name {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .2px;
+}
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.topbar-right { display: flex; align-items: center; gap: 20px; }
+.server-time { text-align: right; line-height: 1.25; }
+.server-time small { display: block; font-size: 12px; color: #4a5568; }
+.server-time b { font-size: 15px; color: var(--navy); letter-spacing: .2px; }
+
+.tb-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--navy);
+  border-radius: 8px;
+}
+.tb-icon:hover { background: #e2e4ee; }
+.tb-icon svg { width: 22px; height: 22px; }
+.tb-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--red);
+  color: #fff;
+  font: 600 11px/17px sans-serif;
+  text-align: center;
+}
+
+.topbar .user { display: flex; align-items: center; gap: 14px; color: var(--muted); white-space: nowrap; }
+.topbar .user strong { color: var(--navy); }
+
+/* ---------- Tuzilma ---------- */
+.layout { display: flex; min-height: calc(100vh - var(--topbar-h)); }
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--navy);
+  color: #fff;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar .brand {
+  padding: 22px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.sidebar .menu-title {
+  padding: 18px 20px 8px;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+.sidebar nav a {
+  display: block;
+  padding: 11px 20px;
+  color: #e6e9f5;
+  border-left: 3px solid transparent;
+}
+.sidebar nav a:hover { background: var(--navy-hover); }
+.sidebar nav a.active {
+  background: var(--navy-hover);
+  border-left-color: #fff;
+  font-weight: 600;
+}
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.content { padding: 24px; flex: 1; }
+.page-title { margin: 0 0 20px; font-size: 20px; font-weight: 600; }
+.page-title span { color: var(--muted); font-weight: 400; }
+
+/* ---------- Kartalar ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.stat-card .label { color: var(--muted); font-size: 12px; }
+.stat-card .value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+.stat-card.green  { border-top-color: var(--green); }
+.stat-card.orange { border-top-color: var(--orange); }
+.stat-card.purple { border-top-color: var(--purple); }
+.stat-card .value.danger { color: var(--red); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+.card-header { padding: 16px 20px; font-weight: 600; border-bottom: 1px solid var(--border); }
+.card-body { padding: 20px; }
+
+/* ---------- Tugma va forma ---------- */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-hover); }
+.btn-outline { background: #fff; color: var(--navy); border-color: var(--navy); }
+.btn-danger { background: var(--red); color: #fff; }
+
+input[type=text], input[type=password], select, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #cfd4e2;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(79, 107, 237, .15);
+}
+
+/* ---------- Jadval ---------- */
+table.table { width: 100%; border-collapse: collapse; }
+.table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #f8f9fc;
+  border-bottom: 1px solid var(--border);
+}
+.table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: #eef0f6;
+  font-size: 12px;
+}
+
+/* ---------- Xabarlar ---------- */
+.messages { list-style: none; padding: 0; margin: 0 0 16px; }
+.messages li { padding: 11px 16px; border-radius: 4px; margin-bottom: 8px; background: #e8efff; }
+.messages li.success { background: #e3f6ec; color: #17623f; }
+.messages li.warning { background: #fff4d6; color: #7a5a06; }
+.messages li.error   { background: #fde4e8; color: #8f1d2e; }
+
+/* Kompyuterda ☰ bosilganda panel yashiriladi */
+@media (min-width: 769px) {
+  .sidebar.collapsed { display: none; }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    inset: var(--topbar-h) auto 0 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform .2s;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .content { padding: 16px; }
+
+  .topbar { padding: 0 12px; }
+  .topbar-left { gap: 10px; }
+  .uni-block { gap: 8px; }
+  .uni-name { font-size: 8px; }
+  .brand-logo { width: 32px; height: 32px; }
+  .topbar-right { gap: 8px; }
+  .server-time small { display: none; }
+  .server-time b { font-size: 12px; }
+  .topbar .user { font-size: 12px; }
+}
+.linklike { background: none; border: 0; color: #e6e9f5; padding: 11px 20px; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.linklike:hover { background: var(--navy-hover); }
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.login-box { width: 340px; }
+.login-box .err { color: var(--red); }
+.exam-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.exam-tools { display: flex; align-items: center; gap: 16px; }
+.lang-switch a { padding: 5px 9px; border: 1px solid var(--border); border-radius: 4px; background: #fff; margin-left: 4px; }
+.lang-switch a.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--red); }
+.banner { padding: 11px 16px; border-radius: 4px; background: #fff4d6; color: #7a5a06; margin-bottom: 16px; }
+.q-card .card-header { font-weight: 600; }
+.item-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.item-num { width: 26px; color: var(--muted); text-align: right; }
+.item-row .rm { padding: 6px 11px; }
+.counter { margin-left: 12px; }
+.exam-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.muted { color: var(--muted); }
+.row-warn   { background: #fff8e1; }
+.row-danger { background: #fde4e8; }
+.ans-list { margin: 0 0 16px; padding-left: 22px; line-height: 1.7; }
+.grade-row { display: flex; gap: 16px; align-items: flex-end; }
+.grade-row .grow { flex: 1; }
+.score-input { width: 110px; }
+.err { color: var(--red); margin: 8px 0 0; }
+.filter-row { margin-bottom: 14px; max-width: 280px; }
+.inline-form { display: inline; }
+.checks ul, .checks div { list-style: none; padding: 0; }
+.checks label { display: block; margin: 4px 0; }
+.ai-box { background: #eef3ff; border: 1px solid #d5defc; border-radius: 4px; padding: 10px 14px; margin-bottom: 14px; }
+.ai-box.fail { background: #fff4d6; border-color: #f0dfa8; }
+.ans-list { margin: 0 0 16px; padding-left: 22px; line-height: 1.7; }
+.grade-row { display: flex; gap: 16px; align-items: flex-end; }
+.grade-row .grow { flex: 1; }
+.score-input { width: 110px; }
+.err { color: var(--red); margin: 8px 0 0; }
+.answer-area { width: 100%; min-height: 190px; resize: vertical; line-height: 1.6; font-size: 15px; }
+.counter { display: block; margin: 8px 0 0; }
+.form-grid input[type=text], .form-grid input[type=number] {
+  width: 100%; max-width: 420px; padding: 9px 12px; border: 1px solid #cfd4e2;
+  border-radius: 4px; font: inherit; }
+.form-grid label { display: block; margin-bottom: 4px; color: var(--muted); }

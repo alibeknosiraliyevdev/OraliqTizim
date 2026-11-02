@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ ui.my_exams }} · OraliqTizim{% endblock %}
+{% block sidebar %}{% include "student/_sidebar.html" %}{% endblock %}
+{% block content %}
+  <h1 class="page-title">{{ ui.my_exams }}</h1>
+
+  <div class="cards">
+    <div class="stat-card"><div class="label">{{ ui.collected }}</div>
+      <div class="value">{{ got|floatformat:"-2" }}</div></div>
+    <div class="stat-card green"><div class="label">{{ ui.max_points }}</div>
+      <div class="value">{{ maxsum|floatformat:"-2" }}</div></div>
+    <div class="stat-card orange"><div class="label">{{ ui.mastery }}</div>
+      <div class="value">{{ percent }}%</div></div>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <tr><th>#</th><th>{{ ui.my_exams }}</th><th>{{ ui.minutes }}</th><th>{{ ui.status }}</th><th></th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ r.exam.title }}</td>
+        <td>{{ r.exam.duration_min }}</td>
+        <td>
+          {% if not r.attempt %}<span class="badge">{{ ui.not_started }}</span>{% endif %}
+          {% if r.attempt and r.attempt.status == 'draft' %}<span class="badge">{{ ui.draft }}</span>{% endif %}
+          {% if r.attempt and r.attempt.status == 'submitted' %}
+            {% if r.done %}<b>{{ r.attempt.total|floatformat:"-2" }} / {{ r.exam.max_total|floatformat:"-2" }}</b>
+            {% else %}<span class="badge">{{ ui.pending_grade }}</span>{% endif %}
+          {% endif %}
+        </td>
+        <td>
+          {% if r.attempt and r.attempt.status == 'submitted' %}
+            <a class="btn btn-outline" href="{% url 'student_result' r.exam.id %}">{{ ui.view_result }}</a>
+          {% else %}
+            <a class="btn btn-primary" href="{% url 'student_exam' r.exam.id %}">
+              {% if r.attempt %}{{ ui.continue }}{% else %}{{ ui.start }}{% endif %}</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">{{ ui.no_exams }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

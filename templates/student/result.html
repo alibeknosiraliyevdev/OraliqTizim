@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }} · {{ ui.result }}{% endblock %}
+{% block sidebar %}{% include "student/_sidebar.html" %}{% endblock %}
+{% block content %}
+  <h1 class="page-title">{{ exam.title }} <span>· {{ ui.result }}</span></h1>
+
+  <div class="cards">
+    <div class="stat-card green">
+      <div class="label">{{ ui.total_score }}</div>
+      <div class="value">
+        {% if complete %}{{ total|floatformat:"-2" }} / {{ exam.max_total|floatformat:"-2" }}
+        {% else %}{{ ui.pending_grade }}{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% for r in rows %}
+  <div class="card">
+    <div class="card-header">{{ forloop.counter }}. {{ r.text }}</div>
+    <div class="card-body">
+      <p class="muted">{{ ui.your_answer }}</p>
+      <ol class="ans-list">
+        {% for it in r.items %}<li>{{ it }}</li>{% empty %}<li class="muted">–</li>{% endfor %}
+      </ol>
+      {% if r.grade %}
+        <p><b>{{ ui.score }}: {{ r.grade.score|floatformat:"-2" }} / {{ exam.question_max_score|floatformat:"-2" }}</b></p>
+        {% if r.grade.comment %}<p><span class="muted">{{ ui.comment }}:</span> {{ r.grade.comment }}</p>{% endif %}
+      {% else %}
+        <p class="muted">{{ ui.pending_grade }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <p><a href="{% url 'student_home' %}">← {{ ui.back }}</a></p>
+{% endblock %}

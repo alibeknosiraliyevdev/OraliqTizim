@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OraliqTizim{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="uni-block">
+      <img src="{% static 'img/logo.png' %}" alt="" class="brand-logo"
+           onerror="this.style.display='none'">
+      <div class="uni-name">
+        MUHAMMAD AL-XORAZMIY<br>
+        NOMIDAGI TOŞKENT AXBOROT<br>
+        TEXNOLOGIYALARI UNIVERSITETI
+      </div>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menyu">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 5h18M3 10h12M3 15h18M3 20h12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="topbar-right">
+    {% if request.user.is_authenticated %}
+      {# URL nomi topilmasa sahifa yiqilmaydi, havola "#" bo'ladi #}
+      {% url 'notifications' as notif_url %}
+      {% url 'videos' as video_url %}
+
+      <div class="server-time" id="server-time" data-server-s="{% now 'U' %}">
+        <small>Server vaqti</small>
+        <b id="server-time-val">--.--.---- | --:--</b>
+      </div>
+
+      <a class="tb-icon" href="{{ notif_url|default:'#' }}" title="Bildirişnomalar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/>
+          <path d="M13.7 20a2 2 0 01-3.4 0"/>
+        </svg>
+        {% if unread_count %}<span class="tb-badge">{{ unread_count }}</span>{% endif %}
+      </a>
+
+      <a class="tb-icon" href="{{ video_url|default:'#' }}" title="Video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="14" height="12" rx="2"/>
+          <path d="M22 8l-6 4 6 4z"/>
+        </svg>
+      </a>
+
+      <div class="user">
+        <span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+        ({{ request.user.get_role_display }})</span>
+      </div>
+    {% endif %}
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="menu-title">Menyu</div>
+    <nav>
+      {% block sidebar %}
+        <a href="/" class="active">Boş sahifa</a>
+      {% endblock %}
+    </nav>
+  </aside>
+
+  <div class="main">
+    <main class="content">
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+</div>
+
+<script src="{% static 'js/app.js' %}?v=3"></script>
+<script>
+(function () {
+  // Server vaqti: serverdan olingan vaqtdan boshlab yuradi (Toshkent vaqti)
+  const box = document.getElementById('server-time');
+  const out = document.getElementById('server-time-val');
+  if (!box || !out) return;
+  const base = (+box.dataset.serverS) * 1000;
+  const t0 = Date.now();
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tashkent', day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  });
+  function tick() {
+    const p = {};
+    fmt.formatToParts(new Date(base + (Date.now() - t0)))
+       .forEach(x => { p[x.type] = x.value; });
+    out.textContent = p.day + '.' + p.month + '.' + p.year + ' | ' + p.hour + ':' + p.minute;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

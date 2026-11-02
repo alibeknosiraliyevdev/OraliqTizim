@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Savollar bazasi · OraliqTizim{% endblock %}
+{% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
+{% block content %}
+  <div class="exam-head">
+    <h1 class="page-title">Savollar bazasi</h1>
+    <a class="btn btn-primary" href="{% url 'teacher_question_upload' %}">Excel dan yuklash</a>
+  </div>
+
+  <form method="get" class="filter-row">
+    <select name="group" onchange="this.form.submit()">
+      <option value="">Barcha guruhlar</option>
+      {% for g in groups %}
+        <option value="{{ g.id }}" {% if selected == g.id|stringformat:"s" %}selected{% endif %}>{{ g.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <div class="card">
+    <table class="table">
+      <tr><th>Savol</th><th>Mavzu</th><th>Qiyinlik</th><th>Guruhlar</th><th></th></tr>
+      {% for q in page %}
+      <tr>
+        <td>{{ q.text_uz|truncatechars:90 }}</td>
+        <td>{{ q.topic|default:"–" }}</td>
+        <td>{{ q.get_difficulty_display }}</td>
+        <td>{% for g in q.my_groups %}<span class="badge">{{ g.name }}</span> {% endfor %}</td>
+        <td>
+          <form method="post" action="{% url 'teacher_question_remove' q.id %}" class="inline-form"
+                onsubmit="return confirm('Savol guruhdan chiqarilsinmi?')">{% csrf_token %}
+            <button class="btn btn-outline" type="submit">Guruhdan chiqarish</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Sizning guruhlaringizga biriktirilgan savol yo'q. Excel dan yuklang.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  {% if page.has_other_pages %}
+  <p>
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&group={{ selected }}">← Oldingi</a>{% endif %}
+    {{ page.number }} / {{ page.paginator.num_pages }}
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}&group={{ selected }}">Keyingi →</a>{% endif %}
+  </p>
+  {% endif %}
+{% endblock %}

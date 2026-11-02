@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Yangi oraliq · OraliqTizim{% endblock %}
+{% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
+{% block content %}
+  <h1 class="page-title">Yangi oraliq nazorat</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="banner">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="card">
+      <div class="card-header">1. Asosiy ma'lumot</div>
+      <div class="card-body form-grid">
+        <p>{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</p>
+        <p>{{ form.duration_min.label_tag }}{{ form.duration_min }}{{ form.duration_min.errors }}</p>
+        <p>{{ form.questions_count.label_tag }}{{ form.questions_count }}{{ form.questions_count.errors }}</p>
+        <p>{{ form.question_max_score.label_tag }}{{ form.question_max_score }}{{ form.question_max_score.errors }}</p>
+        <p>{{ form.max_items.label_tag }}{{ form.max_items }}{{ form.max_items.errors }}</p>
+        <p>{{ form.max_chars.label_tag }}{{ form.max_chars }}{{ form.max_chars.errors }}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">2. {{ form.groups.label }}</div>
+      <div class="card-body checks">{{ form.groups }}{{ form.groups.errors }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">3. Savollar qayerdan olinsin</div>
+      <div class="card-body">
+        <p class="muted">Talabaga tanlangan manbalardan tasodifiy savollar tushadi.
+           Hech narsa belgilanmasa, guruhning barcha faol savollaridan olinadi.</p>
+
+        <div class="checks">
+          <p><b>{{ form.batches.label }}</b></p>
+          {% if form.fields.batches.queryset.exists %}{{ form.batches }}
+          {% else %}<p class="muted">Hali Excel yuklamagansiz.</p>{% endif %}
+        </div>
+
+        <div class="checks">
+          <p><b>{{ form.topics.label }}</b></p>
+          {% if form.fields.topics.choices %}{{ form.topics }}
+          {% else %}<p class="muted">Mavzu ko'rsatilgan savollar yo'q.</p>{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Oraliqni yaratish</button>
+    <a class="btn btn-outline" href="{% url 'teacher_home' %}">Bekor qilish</a>
+  </form>
+{% endblock %}
