@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Oraliq nazoratlar · OraliqTizim{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Oraliq nazoratlar" %} · OraliqTizim{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
   <div class="exam-head">
-    <h1 class="page-title">Oraliq nazoratlar</h1>
-    <a class="btn btn-primary" href="{% url 'teacher_exam_create' %}">+ Yangi oraliq</a>
+    <h1 class="page-title">{% trans "Oraliq nazoratlar" %}</h1>
+    <a class="btn btn-primary" href="{% url 'teacher_exam_create' %}">{% trans "+ Yangi oraliq" %}</a>
   </div>
   <div class="card">
     <table class="table">
-      <tr><th>Nomi</th><th>Guruhlar</th><th>Savollar manbai</th><th>Sozlama</th><th>Holati</th><th></th></tr>
+      <tr><th>{% trans "Nomi" %}</th><th>{% trans "Guruhlar" %}</th><th>{% trans "Savollar manbai" %}</th><th>{% trans "Sozlama" %}</th><th>{% trans "Holati" %}</th><th></th></tr>
       {% for e in exams %}
       <tr>
         <td>{{ e.title }}</td>
@@ -16,20 +17,20 @@
         <td>
           {% for b in e.batches.all %}<span class="badge">{{ b.name }}</span> {% endfor %}
           {% for t in e.topics %}<span class="badge">{{ t }}</span> {% endfor %}
-          {% if not e.batches.all and not e.topics %}Guruhning barça savollari{% endif %}
+          {% if not e.batches.all and not e.topics %}{% trans "Guruhning barça savollari" %}{% endif %}
         </td>
-        <td>{{ e.duration_min }} daq. · {{ e.questions_count }} savol · {{ e.question_max_score }} ball</td>
-        <td>{% if e.is_active %}Faol{% else %}Yopiq{% endif %}</td>
+        <td>{{ e.duration_min }} {% trans "daq." %} · {{ e.questions_count }} {% trans "savol" %} · {{ e.question_max_score }} {% trans "ball" %}</td>
+        <td>{% if e.is_active %}{% trans "Faol" %}{% else %}{% trans "Yopiq" %}{% endif %}</td>
         <td>
-          <a class="btn btn-primary" href="{% url 'teacher_attempts' e.id %}">Natijalar</a>
-          <a class="btn btn-outline" href="{% url 'teacher_violations' e.id %}">Qoida buzilişlari</a>
+          <a class="btn btn-primary" href="{% url 'teacher_attempts' e.id %}">{% trans "Natijalar" %}</a>
+          <a class="btn btn-outline" href="{% url 'teacher_violations' e.id %}">{% trans "Qoida buzilişlari" %}</a>
           <form method="post" action="{% url 'teacher_exam_toggle' e.id %}" class="inline-form">{% csrf_token %}
-            <button class="btn btn-outline" type="submit">{% if e.is_active %}Yopiş{% else %}Oçiş{% endif %}</button>
+            <button class="btn btn-outline" type="submit">{% if e.is_active %}{% trans "Yopiş" %}{% else %}{% trans "Oçiş" %}{% endif %}</button>
           </form>
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="6">Hali oraliq yöq. «Yangi oraliq» tugmasini bosing.</td></tr>
+      <tr><td colspan="6">{% trans "Hali oraliq yöq. «Yangi oraliq» tugmasini bosing." %}</td></tr>
       {% endfor %}
     </table>
   </div>

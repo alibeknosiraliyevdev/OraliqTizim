@@ -1,11 +1,13 @@
 import json
+from datetime import timedelta
 from functools import wraps
 
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 from django.db.models import Count, Sum
 
@@ -21,16 +23,17 @@ def student_required(view):
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if request.user.role != 'student':
-            return HttpResponseForbidden("Faqat talabalar uchun")
+            return HttpResponseForbidden(gettext("Faqat talabalar uçun"))
         return view(request, *args, **kwargs)
     return wrapper
-
 
 def get_lang(request):
     lang = request.GET.get('lang')
     if lang in LANGS:
         request.session['lang'] = lang
-    return request.session.get('lang', 'uz')
+    lang = request.session.get('lang') or request.user.language or 'uz'
+    translation.activate(lang)   # gettext/{% trans %} ham shu tilda ishlasin
+    return lang
 
 def student_exams(user):
     """Guruhning barcha oraliqlari (yopilganlari ham: natijani ko'rish uchun)."""
@@ -71,10 +74,16 @@ def student_exam(request, exam_id):
         return render(request, 'student/error.html',
                       {'ui': UI[lang], 'lang': lang, 'closed': True}, status=403)
     try:
-        attempt, _ = get_or_start_attempt(request.user, exam)
+        attempt, created = get_or_start_attempt(request.user, exam)
     except NotEnoughQuestions:
         return render(request, 'student/error.html', {'ui': UI[lang], 'lang': lang}, status=503)
     attempt = finalize_if_expired(attempt)
+    if not created and attempt.status == Attempt.Status.DRAFT:
+        recent = attempt.violations.filter(
+            kind=ExamViolation.Kind.RE_ENTRY,
+            created_at__gte=timezone.now() - timedelta(seconds=20)).exists()
+        if not recent:                       # tez-tez yangilashda yozuv ko'payib ketmasin
+            ExamViolation.objects.create(attempt=attempt, kind=ExamViolation.Kind.RE_ENTRY)
     if attempt.status == Attempt.Status.SUBMITTED:
         return redirect('student_result', exam_id=exam.id)
     answers = attempt.answers.select_related('question', 'attempt__exam').order_by('id')

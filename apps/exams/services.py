@@ -65,16 +65,16 @@ def finalize_if_expired(attempt):
 
 def validate_items(exam, items):
     if not isinstance(items, list):
-        raise ValueError("items list bo'lishi kerak")
+        raise ValueError("items list bölişi kerak")
     if len(items) > exam.max_items:
-        raise ValueError(f'band soni {exam.max_items} dan oshmasin')
+        raise ValueError(f'band soni {exam.max_items} dan oşmasin')
     cleaned = []
     for it in items:
         if not isinstance(it, str):
-            raise ValueError("band matn bo'lishi kerak")
+            raise ValueError("band matn bölişi kerak")
         it = it.strip()
         if len(it) > exam.max_chars:
-            raise ValueError(f'band {exam.max_chars} belgidan oshmasin')
+            raise ValueError(f'band {exam.max_chars} belgidan oşmasin')
         if it:
             cleaned.append(it)
     return cleaned
@@ -106,3 +106,20 @@ def submit_attempt(attempt):
     if changed:                          
         queue_ai_review(attempt.pk)
     return attempt
+
+def get_active_attempt(user, finalize=True):
+    """Talabaning hozir davom etayotgan urinishi: ochiq oraliqda, topshirilmagan, vaqti tugamagan."""
+    if getattr(user, 'role', None) != 'student':
+        return None
+    qs = (Attempt.objects
+          .filter(student=user, status=Attempt.Status.DRAFT, exam__is_active=True)
+          .select_related('exam').order_by('-started_at'))
+    for a in qs:
+        if finalize:
+            a = finalize_if_expired(a)                 # vaqti tugagan bo'lsa, topshirilgan qilinadi
+            if a.status != Attempt.Status.DRAFT:
+                continue
+        elif a.is_expired:
+            continue
+        return a
+    return None

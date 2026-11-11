@@ -3,6 +3,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from decimal import Decimal
 from apps.bank.models import Question
@@ -10,23 +11,23 @@ from apps.base.models import BaseModel
 
 
 class Exam(BaseModel):
-    title = models.CharField("Nomi", max_length=200)
-    duration_min = models.PositiveSmallIntegerField("Davomiyligi (daqiqa)", default=40)
-    questions_count = models.PositiveSmallIntegerField("Savollar soni", default=3)
-    max_items = models.PositiveSmallIntegerField("Ro'yxatdagi maksimal band soni", default=10)
-    max_chars = models.PositiveSmallIntegerField("Javobning maksimal belgi soni", default=2000)
+    title = models.CharField(_("Nomi"), max_length=200)
+    duration_min = models.PositiveSmallIntegerField(_("Davomiyligi (daqiqa)"), default=40)
+    questions_count = models.PositiveSmallIntegerField(_("Savollar soni"), default=3)
+    max_items = models.PositiveSmallIntegerField(_("Röyxatdagi maksimal band soni"), default=10)
+    max_chars = models.PositiveSmallIntegerField(_("Javobning maksimal belgi soni"), default=2000)
     question_max_score = models.DecimalField(
-        "Har savol uchun maksimal ball", max_digits=5, decimal_places=2, default=10)
-    is_active = models.BooleanField("Faol", default=True)
+        _("Har savol uçun maksimal ball"), max_digits=5, decimal_places=2, default=10)
+    is_active = models.BooleanField(_("Faol"), default=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
-        related_name='created_exams', verbose_name="Yaratuvchi")
+        related_name='created_exams', verbose_name=_("Yaratuvçi"))
     groups = models.ManyToManyField(
-        'accounts.StudentGroup', related_name='exams', blank=True, verbose_name="Guruhlar")
+        'accounts.StudentGroup', related_name='exams', blank=True, verbose_name=_("Guruhlar"))
     batches = models.ManyToManyField(
-        'bank.QuestionBatch', related_name='exams', blank=True, verbose_name="Excel to'plamlar")
-    topics = models.JSONField("Mavzular", default=list, blank=True)
-    score_distribution = models.JSONField("Savollar balli (tartib bo'yicha)", default=list, blank=True)
+        'bank.QuestionBatch', related_name='exams', blank=True, verbose_name=_("Excel töplamlar"))
+    topics = models.JSONField(_("Mavzular"), default=list, blank=True)
+    score_distribution = models.JSONField(_("Savollar balli (tartib böyiça)"), default=list, blank=True)
 
     def slot_scores(self):
         """Har savol o'rni (1-savol, 2-savol...) uchun maksimal ball."""
@@ -39,8 +40,8 @@ class Exam(BaseModel):
         return sum(self.slot_scores())
     
     class Meta:
-        verbose_name = "Oraliq nazorat"
-        verbose_name_plural = "Oraliq nazoratlar"
+        verbose_name = _("Oraliq nazorat")
+        verbose_name_plural = _("Oraliq nazoratlar")
 
     def __str__(self):
         return self.title
@@ -48,8 +49,8 @@ class Exam(BaseModel):
 
 class Attempt(BaseModel):
     class Status(models.TextChoices):
-        DRAFT = 'draft', 'Qoralama'
-        SUBMITTED = 'submitted', 'Topshirilgan'
+        DRAFT = 'draft', _('Qoralama')
+        SUBMITTED = 'submitted', _('Topşirilgan')
 
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
@@ -62,8 +63,8 @@ class Attempt(BaseModel):
     submitted_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        verbose_name = "Urinish"
-        verbose_name_plural = "Urinishlar"
+        verbose_name = _("Uriniş")
+        verbose_name_plural = _("Urinişlar")
         constraints = [
             models.UniqueConstraint(fields=['student', 'exam'], name='unique_attempt_per_exam'),
         ]
@@ -83,9 +84,9 @@ class Attempt(BaseModel):
 class Answer(BaseModel):
     attempt = models.ForeignKey(Attempt, on_delete=models.CASCADE, related_name='answers')
     question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name='answers')
-    items = models.JSONField("Javob bandlari", default=list, blank=True)
+    items = models.JSONField(_("Javob bandlari"), default=list, blank=True)
     version = models.PositiveIntegerField(default=1)
-    max_score = models.DecimalField("Maksimal ball", max_digits=5, decimal_places=2, null=True, blank=True)
+    max_score = models.DecimalField(_("Maksimal ball"), max_digits=5, decimal_places=2, null=True, blank=True)
 
     @property
     def limit(self):
@@ -93,8 +94,8 @@ class Answer(BaseModel):
         return self.max_score if self.max_score is not None else self.attempt.exam.question_max_score
 
     class Meta:
-        verbose_name = "Javob"
-        verbose_name_plural = "Javoblar"
+        verbose_name = _("Javob")
+        verbose_name_plural = _("Javoblar")
         constraints = [
             models.UniqueConstraint(fields=['attempt', 'question'], name='unique_answer_per_question'),
         ]
@@ -105,13 +106,13 @@ class Answer(BaseModel):
 
 class Grade(BaseModel):
     class Source(models.TextChoices):
-        MANUAL = 'manual', "O'qituvchi o'zi baholadi"
-        AI_CONFIRMED = 'ai_confirmed', 'AI taklifi tasdiqlandi'
-        AI_EDITED = 'ai_edited', "AI taklifi o'zgartirildi"
+        MANUAL = 'manual', _("Öqituvçi özi baholadi")
+        AI_CONFIRMED = 'ai_confirmed', _('AI taklifi tasdiqlandi')
+        AI_EDITED = 'ai_edited', _("AI taklifi özgartirildi")
 
     answer = models.OneToOneField(Answer, on_delete=models.CASCADE, related_name='grade')
-    score = models.DecimalField("Ball", max_digits=5, decimal_places=2)
-    comment = models.TextField("Izoh", blank=True)
+    score = models.DecimalField(_("Ball"), max_digits=5, decimal_places=2)
+    comment = models.TextField(_("Izoh"), blank=True)
     graded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
         related_name='given_grades',
@@ -119,8 +120,8 @@ class Grade(BaseModel):
     source = models.CharField(max_length=20, choices=Source.choices, default=Source.MANUAL)
 
     class Meta:
-        verbose_name = "Baho"
-        verbose_name_plural = "Baholar"
+        verbose_name = _("Baho")
+        verbose_name_plural = _("Baholar")
 
     def __str__(self):
         return f"{self.answer} = {self.score}"
@@ -128,13 +129,14 @@ class Grade(BaseModel):
 
 class ExamViolation(models.Model):
     class Kind(models.TextChoices):
-        TAB_LEAVE = 'tab_leave', "Boshqa oyna/tabga o'tdi"
-        COPY_PASTE = 'copy_paste', "Nusxalash/qo'yish urinishi"
-        SCREENSHOT = 'screenshot', 'Skrinshot urinishi'
-        PRINT = 'print', 'Chop etish urinishi'
-        SHORTCUT = 'shortcut', 'Taqiqlangan tugma/amal'
-        DEVTOOLS = 'devtools', 'DevTools ochishga urinish'
-        RELOAD_LOCK = 'page_reload_during_lock', 'Qulf paytida sahifani yangiladi'
+        TAB_LEAVE = 'tab_leave', _("Boşqa oyna/tabga ötdi")
+        COPY_PASTE = 'copy_paste', _("Nusxalaş/qöyiş urinişi")
+        SCREENSHOT = 'screenshot', _('Skrinşot urinişi')
+        PRINT = 'print', _('Çop etiş urinişi')
+        SHORTCUT = 'shortcut', _('Taqiqlangan tugma/amal')
+        DEVTOOLS = 'devtools', _('DevTools oçişga uriniş')
+        RELOAD_LOCK = 'page_reload_during_lock', _('Qulf paytida sahifani yangiladi')
+        RE_ENTRY = 're_entry', _('Oraliq sahifasiga qayta kirdi')
 
     attempt = models.ForeignKey(Attempt, on_delete=models.CASCADE, related_name='violations')
     kind = models.CharField(max_length=40, choices=Kind.choices)
@@ -143,8 +145,8 @@ class ExamViolation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)        # server vaqti (ishonchli)
 
     class Meta:
-        verbose_name = "Qoida buzilishi"
-        verbose_name_plural = "Qoida buzilishlari"
+        verbose_name = _("Qoida buzilişi")
+        verbose_name_plural = _("Qoida buzilişlari")
         ordering = ['created_at']
 
     def __str__(self):
@@ -153,9 +155,9 @@ class ExamViolation(models.Model):
 
 class AiReview(BaseModel):
     class Status(models.TextChoices):
-        PENDING = 'pending', 'Tekshirilmoqda'
-        DONE = 'done', 'Tayyor'
-        FAILED = 'failed', 'Xato'
+        PENDING = 'pending', _('Tekşirilmoqda')
+        DONE = 'done', _('Tayyor')
+        FAILED = 'failed', _('Xato')
 
     answer = models.OneToOneField(Answer, on_delete=models.CASCADE, related_name='ai_review')
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
@@ -165,8 +167,8 @@ class AiReview(BaseModel):
     error = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        verbose_name = "AI tekshiruvi"
-        verbose_name_plural = "AI tekshiruvlari"
+        verbose_name = _("AI tekşiruvi")
+        verbose_name_plural = _("AI tekşiruvlari")
 
     def __str__(self):
         return f"AI: {self.answer} ({self.get_status_display()})"

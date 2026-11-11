@@ -62,7 +62,7 @@ def exam_toggle(request, exam_id):
     exam.is_active = not exam.is_active
     exam.save(update_fields=['is_active', 'updated_at'])
     if exam.is_active:
-        messages.success(request, f"«{exam.title}» qayta ochildi.")
+        messages.success(request, f"«{exam.title}» qayta oçildi.")
     else:
         n = 0
         for a in Attempt.objects.filter(exam=exam, status=Attempt.Status.DRAFT):
@@ -70,8 +70,8 @@ def exam_toggle(request, exam_id):
             n += 1
         messages.success(
             request,
-            f"«{exam.title}» yopildi. Talabalar endi bajara olmaydi, faqat natijani ko'radi. "
-            f"Jarayondagi {n} ta ish topshirilgan deb qabul qilindi.")
+            f"«{exam.title}» yopildi. Talabalar endi bajara olmaydi, faqat natijani köradi. "
+            f"Jarayondagi {n} ta iş topşirilgan deb qabul qilindi.")
     return redirect('teacher_home')
 
 @teacher_required
@@ -100,7 +100,7 @@ def teacher_grade(request, attempt_id):
 
     if posted is not None:
         if attempt.status != Attempt.Status.SUBMITTED:
-            messages.error(request, "Talaba hali topshirmagan, baholab bo'lmaydi.")
+            messages.error(request, "Talaba hali topşirmagan, baholab bölmaydi.")
             return redirect('teacher_attempts', exam_id=attempt.exam_id)
         for a in answers:
             raw = posted.get(f'score_{a.id}', '').strip().replace(',', '.')
@@ -109,10 +109,10 @@ def teacher_grade(request, attempt_id):
             try:
                 score = Decimal(raw)
             except InvalidOperation:
-                errors[a.id] = "Ball son bo'lishi kerak"
+                errors[a.id] = "Ball son bölişi kerak"
                 continue
             if not score.is_finite() or score < 0 or score > a.limit:
-                errors[a.id] = f"Ball 0 dan {a.limit.normalize()} gacha bo'lishi kerak"
+                errors[a.id] = f"Ball 0 dan {a.limit.normalize()} gaça bölişi kerak"
                 continue
             score = score.quantize(Decimal('0.01'))
             comment = posted.get(f'comment_{a.id}', '').strip()[:1000]
@@ -163,13 +163,13 @@ def teacher_grade(request, attempt_id):
 def teacher_ai_review(request, attempt_id):
     attempt = get_object_or_404(visible_attempts(request.user), pk=attempt_id)
     if not settings.AI_ENABLED:
-        messages.error(request, "AI tekshiruvi o'chirilgan.")
+        messages.error(request, "AI tekşiruvi öchirilgan.")
     elif attempt.status != Attempt.Status.SUBMITTED:
-        messages.error(request, "Talaba hali topshirmagan.")
+        messages.error(request, "Talaba hali topşirmagan.")
     elif queue_ai_review(attempt.id, force=True):
-        messages.info(request, "AI tekshiruvi boshlandi. Bir necha soniyadan keyin sahifani yangilang.")
+        messages.info(request, "AI tekşiruvi boşlandi. Bir necha soniyadan keyin sahifani yangilang.")
     else:
-        messages.error(request, "AI sozlanmagan (API kalit yo'q).")
+        messages.error(request, "AI sozlanmagan (API kalit yöq).")
     return redirect('teacher_grade', attempt_id=attempt.id)
 
 

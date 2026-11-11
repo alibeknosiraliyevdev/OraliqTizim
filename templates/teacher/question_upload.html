@@ -1,15 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Savollarni yuklaş · OraliqTizim{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Savollarni yuklaş" %} · OraliqTizim{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
-  <h1 class="page-title">Savollarni Excel dan yuklaş</h1>
+  <h1 class="page-title">{% trans "Savollarni Excel dan yuklaş" %}</h1>
   {% if not has_groups %}
-    <div class="banner">Sizga guruh biriktirilmagan. Administrator bilan boğlaning.</div>
+    <div class="banner">{% trans "Sizga guruh biriktirilmagan. Administrator bilan boğlaning." %}</div>
   {% else %}
   <div class="card"><div class="card-body">
-    <p class="muted">Ustunlar: <b>matn_uz</b> (majburiy), matn_ru, matn_en, mavzu,
-       qiyinlik (oson / örta / qiyin), faol (ha / yöq). Birinçi qator sarlavha bölsin.
-       Javoblarni yoziş şart emas: talaba javobini AI özi tekşiradi, siz esa natijani tasdiqlaysiz.</p>
+    <p class="muted">{% blocktrans trimmed %}Ustunlar: <b>matn_uz</b> (majburiy), matn_ru, matn_en, mavzu, qiyinlik (oson / örta / qiyin), faol (ha / yöq). Birinçi qator sarlavha bölsin. Javoblarni yoziş şart emas: talaba javobini AI özi tekşiradi, siz esa natijani tasdiqlaysiz.{% endblocktrans %}</p>
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
         <p>{{ form.batch_name.label }}<br>{{ form.batch_name }}<br>
@@ -19,8 +18,8 @@
             {{ form.groups }}{{ form.groups.errors }}
         </div>
       <p>{{ form.file.label }}<br>{{ form.file }}{{ form.file.errors }}</p>
-      <button class="btn btn-primary" type="submit">Yuklaş</button>
-      <a class="btn btn-outline" href="{% url 'teacher_questions' %}">Bekor qiliş</a>
+      <button class="btn btn-primary" type="submit">{% trans "Yuklaş" %}</button>
+      <a class="btn btn-outline" href="{% url 'teacher_questions' %}">{% trans "Bekor qiliş" %}</a>
     </form>
   </div></div>
   {% endif %}

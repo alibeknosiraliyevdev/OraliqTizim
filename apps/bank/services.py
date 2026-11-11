@@ -7,10 +7,10 @@ from .models import Question, QuestionBatch
 
 DIFFICULTY = {
     'oson': 'easy', 'easy': 'easy',
-    "o'rta": 'medium', 'orta': 'medium', 'medium': 'medium',
+    "örta": 'medium', 'orta': 'medium', 'medium': 'medium', "o'rta": 'medium',
     'qiyin': 'hard', 'hard': 'hard',
 }
-FALSE_VALUES = {"yo'q", 'yoq', 'no', '0', 'false', 'faol emas'}
+FALSE_VALUES = {"yöq", 'yoq', "yo'q" ,'no', '0', 'false', 'faol emas'}
 
 
 @dataclass
@@ -42,11 +42,11 @@ def import_questions(file, user=None, groups=None, batch_name=''):
         if not any(cells):
             continue
         if not text_uz:
-            result.errors.append((n, "matn_uz bo'sh"))
+            result.errors.append((n, "matn_uz böş"))
             continue
         difficulty = DIFFICULTY.get(diff.lower()) if diff else 'medium'
         if difficulty is None:
-            result.errors.append((n, f"qiyinlik noto'g'ri: '{diff}'"))
+            result.errors.append((n, f"qiyinlik notöğri: '{diff}'"))
             continue
         if text_uz in existing:
             dup_ids.add(existing[text_uz])

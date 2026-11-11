@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Yangi oraliq · OraliqTizim{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Yangi oraliq" %} · OraliqTizim{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">Yangi oraliq nazorat</h1>
+<h1 class="page-title">{% trans "Yangi oraliq nazorat" %}</h1>
 <form method="post" id="exam-form">
     {% csrf_token %}
     {% if form.non_field_errors %}<div class="banner">{{ form.non_field_errors }}</div>{% endif %}
 
     <div class="card">
-        <div class="card-header">1. Asosiy ma'lumot</div>
+        <div class="card-header">1. {% trans "Asosiy ma'lumot" %}</div>
         <div class="card-body form-grid">
             <p>{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</p>
             <p>{{ form.duration_min.label_tag }}{{ form.duration_min }}{{ form.duration_min.errors }}</p>
@@ -18,13 +19,12 @@
     </div>
 
     <div class="card">
-        <div class="card-header">2. Ball taqsimoti</div>
+        <div class="card-header">2. {% trans "Ball taqsimoti" %}</div>
         <div class="card-body form-grid">
             <p>{{ form.total_score.label_tag }}{{ form.total_score }}{{ form.total_score.errors }}</p>
-            <p class="muted">Har savol örniga ball belgilang. Savollar tasodifiy tuşadi, şuning uçun ball
-                savolning tartib raqamiga boğlanadi (1-savol, 2-savol...). Yiğindi jami ballga teng bölişi şart.</p>
+            <p class="muted">{% blocktrans trimmed %}Har savol örniga ball belgilang. Savollar tasodifiy tuşadi, şuning uçun ball savolning tartib raqamiga boğlanadi (1-savol, 2-savol...). Yiğindi jami ballga teng bölişi şart.{% endblocktrans %}</p>
             <div id="points-box"></div>
-            <p><button type="button" class="btn btn-outline" id="split-btn">Teng taqsimlaş</button>
+            <p><button type="button" class="btn btn-outline" id="split-btn">{% trans "Teng taqsimlaş" %}</button>
                 <span id="points-sum" class="muted"></span>
             </p>
         </div>
@@ -36,30 +36,32 @@
     </div>
 
     <div class="card">
-        <div class="card-header">4. Savollar qayerdan olinsin</div>
+        <div class="card-header">4. {% trans "Savollar qayerdan olinsin" %}</div>
         <div class="card-body">
-            <p class="muted">Talabaga tanlangan manbalardan tasodifiy savollar tuşadi.
-                Heç narsa belgilanmasa, guruhning barça faol savollaridan olinadi.</p>
+            <p class="muted">{% blocktrans trimmed %}Talabaga tanlangan manbalardan tasodifiy savollar tuşadi. Heç narsa belgilanmasa, guruhning barça faol savollaridan olinadi.{% endblocktrans %}</p>
             <div class="checks">
                 <p><b>{{ form.batches.label }}</b></p>
                 {% if form.fields.batches.queryset.exists %}{{ form.batches }}
-                {% else %}<p class="muted">Hali Excel yuklamagansiz.</p>{% endif %}
+                {% else %}<p class="muted">{% trans "Hali Excel yuklamagansiz." %}</p>{% endif %}
             </div>
             <div class="checks">
                 <p><b>{{ form.topics.label }}</b></p>
                 {% if form.fields.topics.choices %}{{ form.topics }}
-                {% else %}<p class="muted">Mavzu körsatilgan savollar yöq.</p>{% endif %}
+                {% else %}<p class="muted">{% trans "Mavzu körsatilgan savollar yöq." %}</p>{% endif %}
             </div>
         </div>
     </div>
 
-    <button class="btn btn-primary" type="submit">Oraliqni yaratiş</button>
-    <a class="btn btn-outline" href="{% url 'teacher_home' %}">Bekor qiliş</a>
+    <button class="btn btn-primary" type="submit">{% trans "Oraliqni yaratiş" %}</button>
+    <a class="btn btn-outline" href="{% url 'teacher_home' %}">{% trans "Bekor qiliş" %}</a>
 </form>
 
 {{ points|json_script:"points-data" }}
+{% trans "Yiğindi" as t_sum %}{% trans "-savol uçun ball" as t_qpoints %}
 <script>
     (function () {
+        const T_SUM = '{{ t_sum|escapejs }}';
+        const T_QPOINTS = '{{ t_qpoints|escapejs }}';
         const countEl = document.getElementById('id_questions_count');
         const totalEl = document.getElementById('id_total_score');
         const box = document.getElementById('points-box');
@@ -73,7 +75,7 @@
             const sum = values().reduce((a, v) => a + num(v), 0);
             const total = num(totalEl.value);
             const ok = Math.abs(sum - total) < 0.005;
-            sumEl.textContent = 'Yig\u2019indi: ' + sum.toFixed(2) + ' / ' + total.toFixed(2) + (ok ? ' \u2714' : ' \u2716');
+            sumEl.textContent = T_SUM + ': ' + sum.toFixed(2) + ' / ' + total.toFixed(2) + (ok ? ' \u2714' : ' \u2716');
             sumEl.style.color = ok ? 'var(--green)' : 'var(--red)';
         }
 
@@ -83,7 +85,7 @@
             for (let i = 0; i < n; i++) {
                 const row = document.createElement('p');
                 const label = document.createElement('label');
-                label.textContent = (i + 1) + '-savol uçun ball';
+                label.textContent = (i + 1) + T_QPOINTS;
                 const input = document.createElement('input');
                 input.type = 'text';
                 input.name = 'points';

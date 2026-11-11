@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% block title %}{{ exam.title }} · natijalar{% endblock %}
+{% load i18n %}
+{% block title %}{{ exam.title }} · {% trans "natijalar" %}{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">{{ exam.title }} <span>· natijalar</span></h1>
+<h1 class="page-title">{{ exam.title }} <span>· {% trans "natijalar" %}</span></h1>
 <div class="card">
   <table class="table">
     <tr>
-      <th>Talaba</th>
-      <th>Guruh</th>
+      <th>{% trans "Talaba" %}</th>
+      <th>{% trans "Guruh" %}</th>
       <th>LMS ID</th>
-      <th>Holati</th>
+      <th>{% trans "Holati" %}</th>
       <th>AI</th>
-      <th>Baholangan</th>
-      <th>Jami ball</th>
+      <th>{% trans "Baholangan" %}</th>
+      <th>{% trans "Jami ball" %}</th>
       <th></th>
     </tr>
     {% for a in attempts %}
@@ -27,20 +28,20 @@
       <td>
         {% if a.graded %}
         {{ a.total|floatformat:"-2" }} / {{ max_total|floatformat:"-2" }}
-        {% if a.graded < exam.questions_count %}<span class="muted">(qisman)</span>{% endif %}
+        {% if a.graded < exam.questions_count %}<span class="muted">({% trans "qisman" %})</span>{% endif %}
           {% else %}–{% endif %}
       </td>
       <td>
         {% if a.status == 'submitted' %}
         <a class="btn btn-primary" href="{% url 'teacher_grade' a.id %}">
-          {% if a.graded %}Ko'riş{% else %}Baholaş{% endif %}</a>
-        {% else %}<span class="muted">Topşirmagan</span>{% endif %}
-        <a href="{% url 'teacher_violation_detail' a.id %}">Buzilişlar</a>
+          {% if a.graded %}{% trans "Köriş" %}{% else %}{% trans "Baholaş" %}{% endif %}</a>
+        {% else %}<span class="muted">{% trans "Topşirmagan" %}</span>{% endif %}
+        <a href="{% url 'teacher_violation_detail' a.id %}">{% trans "Buzilişlar" %}</a>
       </td>
     </tr>
     {% empty %}
     <tr>
-      <td colspan="8">Sizning guruhingizda uriniş yöq</td>
+      <td colspan="8">{% trans "Sizning guruhingizda uriniş yöq" %}</td>
     </tr>
     {% endfor %}
   </table>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Profil sozlamalari" %} · OraliqTizim{% endblock %}
+{% block sidebar %}
+  {% if request.user.role == 'student' %}
+    {% include "student/_sidebar.html" %}
+  {% else %}
+    {% include "teacher/_sidebar.html" %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+  <h1 class="page-title">{% trans "Profil sozlamalari" %}</h1>
+
+  <div class="card">
+    <div class="card-body">
+        <div class="tabs">
+            <a href="?tab=password" class="tab {% if tab == 'password' %}active{% endif %}">{% trans "Parolni özgartiriş" %}</a>
+            <a href="?tab=language" class="tab {% if tab == 'language' %}active{% endif %}">{% trans "Tilni özgartiriş" %}</a>
+        </div>
+
+      {% if tab == 'password' %}
+        <form method="post" class="profile-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="password">
+
+          <label for="{{ pw_form.old_password.id_for_label }}">{% trans "Eski parol:" %}</label>
+          {{ pw_form.old_password }}
+          {{ pw_form.old_password.errors }}
+
+          <label for="{{ pw_form.new_password1.id_for_label }}">{% trans "Yangi parol:" %}</label>
+          {{ pw_form.new_password1 }}
+          {{ pw_form.new_password1.errors }}
+          <div class="help">{{ pw_form.new_password1.help_text }}</div>
+
+          <label for="{{ pw_form.new_password2.id_for_label }}">{% trans "Yangi parolni tasdiqlaş" %}</label>
+          {{ pw_form.new_password2 }}
+          {{ pw_form.new_password2.errors }}
+
+          <p><button class="btn btn-primary" type="submit">{% trans "Saqlaş" %}</button></p>
+        </form>
+      {% endif %}
+
+      {% if tab == 'language' %}
+        <form method="post" class="profile-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="language">
+          <label>{% trans "Interfeys tili:" %}</label>
+          <div class="radio-list">{{ lang_form.language }}</div>
+          {{ lang_form.language.errors }}
+          <p><button class="btn btn-primary" type="submit">{% trans "Saqlaş" %}</button></p>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

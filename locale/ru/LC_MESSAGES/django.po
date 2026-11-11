@@ -1,0 +1,801 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 00:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Eski parol notöğri kiritilgan."
+msgstr "Старый пароль введён неверно."
+
+#: .\apps\accounts\forms.py:12
+msgid "Yangi parollar bir-biriga mos kelmadi."
+msgstr "Новые пароли не совпадают."
+
+#: .\apps\accounts\forms.py:18
+msgid "Eski parolni kiriting"
+msgstr "Введите старый пароль"
+
+#: .\apps\accounts\forms.py:19
+msgid "Yangi parolni kiriting"
+msgstr "Введите новый пароль"
+
+#: .\apps\accounts\forms.py:20
+msgid "Yangi parolni takrorlang"
+msgstr "Повторите новый пароль"
+
+msgid ""
+"Kamida 8 belgi bölsin; faqat raqamlardan iborat bölmasin va oddiy parol "
+"bölmasin."
+msgstr "Не менее 8 символов; не только из цифр и не слишком простой пароль."
+
+#: .\apps\accounts\models.py:9 .\templates\teacher\attempts.html:10
+#: .\templates\teacher\violations.html:8
+msgid "Talaba"
+msgstr "Студент"
+
+msgid "Öqituvçi"
+msgstr "Преподаватель"
+
+#: .\apps\accounts\models.py:11
+msgid "Admin"
+msgstr "Админ"
+
+#: .\apps\accounts\models.py:19
+msgid "Rol"
+msgstr "Роль"
+
+#: .\apps\accounts\models.py:20
+msgid "LMS ID"
+msgstr "LMS ID"
+
+#: .\apps\accounts\models.py:23 .\apps\accounts\models.py:46
+#: .\apps\accounts\models.py:54 .\templates\teacher\attempts.html:11
+msgid "Guruh"
+msgstr "Группа"
+
+#: .\apps\accounts\models.py:26
+msgid "Interfeys tili"
+msgstr "Язык интерфейса"
+
+msgid "Foydalanuvçi"
+msgstr "Пользователь"
+
+msgid "Foydalanuvçilar"
+msgstr "Пользователи"
+
+#: .\apps\accounts\models.py:55 .\apps\exams\models.py:26
+#: .\templates\teacher\home.html:12 .\templates\teacher\questions.html:23
+msgid "Guruhlar"
+msgstr "Группы"
+
+msgid ""
+"Oraliq davom etmoqda. Avval javoblaringizni topşiring, şundan keyin tizimdan "
+"çiqişingiz mumkin."
+msgstr ""
+"Контроль продолжается. Сначала сдайте ответы, после этого вы сможете выйти "
+"из системы."
+
+msgid "Parol muvaffaqiyatli özgartirildi."
+msgstr "Пароль успешно изменён."
+
+msgid "Til özgartirildi."
+msgstr "Язык изменён."
+
+#: .\apps\exams\models.py:14 .\templates\teacher\home.html:12
+msgid "Nomi"
+msgstr "Название"
+
+#: .\apps\exams\models.py:15
+msgid "Davomiyligi (daqiqa)"
+msgstr "Длительность (минуты)"
+
+#: .\apps\exams\models.py:16
+msgid "Savollar soni"
+msgstr "Количество вопросов"
+
+msgid "Röyxatdagi maksimal band soni"
+msgstr "Максимум пунктов в списке"
+
+#: .\apps\exams\models.py:18
+msgid "Javobning maksimal belgi soni"
+msgstr "Максимум символов в ответе"
+
+msgid "Har savol uçun maksimal ball"
+msgstr "Максимальный балл за вопрос"
+
+#: .\apps\exams\models.py:21 .\templates\teacher\home.html:23
+msgid "Faol"
+msgstr "Активен"
+
+msgid "Yaratuvçi"
+msgstr "Создатель"
+
+msgid "Excel töplamlar"
+msgstr "Наборы из Excel"
+
+#: .\apps\exams\models.py:29
+msgid "Mavzular"
+msgstr "Темы"
+
+msgid "Savollar balli (tartib böyiça)"
+msgstr "Баллы вопросов (по порядку)"
+
+#: .\apps\exams\models.py:43
+msgid "Oraliq nazorat"
+msgstr "Промежуточный контроль"
+
+#: .\apps\exams\models.py:44 .\templates\student\_sidebar.html:2
+#: .\templates\teacher\_sidebar.html:3 .\templates\teacher\home.html:3
+#: .\templates\teacher\home.html:7
+msgid "Oraliq nazoratlar"
+msgstr "Промежуточные контроли"
+
+#: .\apps\exams\models.py:52
+msgid "Qoralama"
+msgstr "Черновик"
+
+msgid "Topşirilgan"
+msgstr "Сдано"
+
+msgid "Uriniş"
+msgstr "Попытка"
+
+msgid "Urinişlar"
+msgstr "Попытки"
+
+#: .\apps\exams\models.py:87
+msgid "Javob bandlari"
+msgstr "Пункты ответа"
+
+#: .\apps\exams\models.py:89
+msgid "Maksimal ball"
+msgstr "Максимальный балл"
+
+#: .\apps\exams\models.py:97
+msgid "Javob"
+msgstr "Ответ"
+
+#: .\apps\exams\models.py:98
+msgid "Javoblar"
+msgstr "Ответы"
+
+msgid "Öqituvçi özi baholadi"
+msgstr "Преподаватель оценил сам"
+
+#: .\apps\exams\models.py:110
+msgid "AI taklifi tasdiqlandi"
+msgstr "Предложение ИИ подтверждено"
+
+msgid "AI taklifi özgartirildi"
+msgstr "Предложение ИИ изменено"
+
+#: .\apps\exams\models.py:114 .\templates\teacher\grade.html:74
+msgid "Ball"
+msgstr "Балл"
+
+#: .\apps\exams\models.py:115 .\templates\teacher\grade.html:84
+msgid "Izoh"
+msgstr "Комментарий"
+
+#: .\apps\exams\models.py:123
+msgid "Baho"
+msgstr "Оценка"
+
+#: .\apps\exams\models.py:124
+msgid "Baholar"
+msgstr "Оценки"
+
+msgid "Boşqa oyna/tabga ötdi"
+msgstr "Перешёл в другое окно/вкладку"
+
+msgid "Nusxalaş/qöyiş urinişi"
+msgstr "Попытка копирования/вставки"
+
+msgid "Skrinşot urinişi"
+msgstr "Попытка скриншота"
+
+msgid "Çop etiş urinişi"
+msgstr "Попытка печати"
+
+#: .\apps\exams\models.py:136
+msgid "Taqiqlangan tugma/amal"
+msgstr "Запрещённая клавиша/действие"
+
+msgid "DevTools oçişga uriniş"
+msgstr "Попытка открыть DevTools"
+
+#: .\apps\exams\models.py:138
+msgid "Qulf paytida sahifani yangiladi"
+msgstr "Обновил страницу во время блокировки"
+
+#: .\apps\exams\models.py:139
+msgid "Oraliq sahifasiga qayta kirdi"
+msgstr "Повторно вошёл на страницу контроля"
+
+msgid "Qoida buzilişi"
+msgstr "Нарушение правил"
+
+msgid "Qoida buzilişlari"
+msgstr "Нарушения правил"
+
+msgid "Tekşirilmoqda"
+msgstr "Проверяется"
+
+#: .\apps\exams\models.py:159
+msgid "Tayyor"
+msgstr "Готово"
+
+#: .\apps\exams\models.py:160
+msgid "Xato"
+msgstr "Ошибка"
+
+msgid "AI tekşiruvi"
+msgstr "Проверка ИИ"
+
+msgid "AI tekşiruvlari"
+msgstr "Проверки ИИ"
+
+msgid "Faqat talabalar uçun"
+msgstr "Только для студентов"
+
+#: .\templates\accounts\profile.html:3 .\templates\accounts\profile.html:12
+#: .\templates\base.html:76 .\templates\teacher\base.html:76
+msgid "Profil sozlamalari"
+msgstr "Настройки профиля"
+
+msgid "Parolni özgartiriş"
+msgstr "Смена пароля"
+
+msgid "Tilni özgartiriş"
+msgstr "Смена языка"
+
+#: .\templates\accounts\profile.html:26
+msgid "Eski parol:"
+msgstr "Старый пароль:"
+
+#: .\templates\accounts\profile.html:30
+msgid "Yangi parol:"
+msgstr "Новый пароль:"
+
+msgid "Yangi parolni tasdiqlaş"
+msgstr "Подтверждение нового пароля"
+
+msgid "Saqlaş"
+msgstr "Сохранить"
+
+#: .\templates\accounts\profile.html:47
+msgid "Interfeys tili:"
+msgstr "Язык интерфейса:"
+
+msgid ""
+"MUHAMMAD AL-XORAZMIY<br>NOMIDAGI TOŞKENT AXBOROT<br>TEXNOLOGIYALARI "
+"UNIVERSITETI"
+msgstr ""
+"ТАШКЕНТСКИЙ УНИВЕРСИТЕТ<br>ИНФОРМАЦИОННЫХ ТЕХНОЛОГИЙ<br>ИМЕНИ МУХАММАДА АЛЬ-"
+"ХОРЕЗМИ"
+
+#: .\templates\base.html:28 .\templates\base.html:99
+#: .\templates\teacher\base.html:28 .\templates\teacher\base.html:99
+msgid "Menyu"
+msgstr "Меню"
+
+#: .\templates\base.html:43 .\templates\teacher\base.html:43
+msgid "Server vaqti"
+msgstr "Время сервера"
+
+msgid "Bildirişnomalar"
+msgstr "Уведомления"
+
+#: .\templates\base.html:56 .\templates\teacher\base.html:56
+msgid "Video"
+msgstr "Видео"
+
+msgid "Oraliq davom etmoqda, çiqib bölmaydi"
+msgstr "Контроль идёт, выйти нельзя"
+
+msgid "Çiqiş"
+msgstr "Выйти"
+
+msgid "Böş sahifa"
+msgstr "Пустая страница"
+
+#: .\templates\teacher\_sidebar.html:5 .\templates\teacher\questions.html:3
+#: .\templates\teacher\questions.html:8
+msgid "Savollar bazasi"
+msgstr "База вопросов"
+
+#: .\templates\teacher\attempts.html:3 .\templates\teacher\attempts.html:6
+msgid "natijalar"
+msgstr "результаты"
+
+#: .\templates\teacher\attempts.html:13 .\templates\teacher\home.html:12
+#: .\templates\teacher\violations.html:8
+msgid "Holati"
+msgstr "Статус"
+
+#: .\templates\teacher\attempts.html:15
+msgid "Baholangan"
+msgstr "Оценено"
+
+#: .\templates\teacher\attempts.html:16
+msgid "Jami ball"
+msgstr "Итоговый балл"
+
+#: .\templates\teacher\attempts.html:31
+msgid "qisman"
+msgstr "частично"
+
+msgid "Köriş"
+msgstr "Просмотр"
+
+msgid "Baholaş"
+msgstr "Оценить"
+
+msgid "Topşirmagan"
+msgstr "Не сдал"
+
+msgid "Buzilişlar"
+msgstr "Нарушения"
+
+msgid "Sizning guruhingizda uriniş yöq"
+msgstr "В вашей группе нет попыток"
+
+#: .\templates\teacher\exam_form.html:3
+msgid "Yangi oraliq"
+msgstr "Новый контроль"
+
+#: .\templates\teacher\exam_form.html:6
+msgid "Yangi oraliq nazorat"
+msgstr "Новый промежуточный контроль"
+
+#: .\templates\teacher\exam_form.html:12
+msgid "Asosiy ma'lumot"
+msgstr "Основные данные"
+
+#: .\templates\teacher\exam_form.html:22
+msgid "Ball taqsimoti"
+msgstr "Распределение баллов"
+
+msgid ""
+"Har savol örniga ball belgilang. Savollar tasodifiy tuşadi, şuning uçun ball "
+"savolning tartib raqamiga boğlanadi (1-savol, 2-savol...). Yiğindi jami "
+"ballga teng bölişi şart."
+msgstr ""
+"Укажите балл за каждый вопрос. Вопросы выпадают случайно, поэтому балл "
+"привязан к порядковому номеру вопроса (1-й вопрос, 2-й вопрос...). Сумма "
+"должна равняться общему баллу."
+
+msgid "Teng taqsimlaş"
+msgstr "Распределить поровну"
+
+#: .\templates\teacher\exam_form.html:39
+msgid "Savollar qayerdan olinsin"
+msgstr "Откуда брать вопросы"
+
+msgid ""
+"Talabaga tanlangan manbalardan tasodifiy savollar tuşadi. Heç narsa "
+"belgilanmasa, guruhning barça faol savollaridan olinadi."
+msgstr ""
+"Студенту выпадают случайные вопросы из выбранных источников. Если ничего не "
+"выбрано, берутся все активные вопросы группы."
+
+#: .\templates\teacher\exam_form.html:45
+msgid "Hali Excel yuklamagansiz."
+msgstr "Вы ещё не загрузили Excel."
+
+msgid "Mavzu körsatilgan savollar yöq."
+msgstr "Нет вопросов с указанной темой."
+
+msgid "Oraliqni yaratiş"
+msgstr "Создать контроль"
+
+msgid "Bekor qiliş"
+msgstr "Отмена"
+
+msgid "Yiğindi"
+msgstr "Сумма"
+
+msgid "-savol uçun ball"
+msgstr "-й вопрос: балл"
+
+#: .\templates\teacher\grade.html:8 .\templates\teacher\grade.html:43
+#: .\templates\teacher\home.html:22
+msgid "ball"
+msgstr "балл."
+
+msgid "← Röyxatga qaytiş"
+msgstr "← Вернуться к списку"
+
+msgid "Talaba hali topşirmagan. Baholaş topşirilgandan keyin mumkin."
+msgstr "Студент ещё не сдал работу. Оценивание возможно после сдачи."
+
+msgid ""
+"AI faqat taklif beradi. Baho siz «Baholarni saqlaş» ni bosganingizdan keyin "
+"qöyiladi."
+msgstr ""
+"ИИ только предлагает. Оценка выставляется после нажатия «Сохранить оценки»."
+
+msgid "AI bilan qayta tekşiriş"
+msgstr "Перепроверить с помощью ИИ"
+
+#: .\templates\teacher\grade.html:52
+msgid "Javob yozilmagan"
+msgstr "Ответ не написан"
+
+#: .\templates\teacher\grade.html:57
+msgid "AI taklifi:"
+msgstr "Предложение ИИ:"
+
+msgid "tekşirilmoqda... (sahifani yangilang)"
+msgstr "проверяется... (обновите страницу)"
+
+msgid "AI tekşira olmadi, özingiz baholang."
+msgstr "ИИ не смог проверить, оцените самостоятельно."
+
+msgid "Maydonlar AI taklifi bilan töldirilgan, hali tasdiqlanmagan."
+msgstr "Поля заполнены предложением ИИ, ещё не подтверждено."
+
+#: .\templates\teacher\grade.html:100
+msgid "Tasdiqlangan:"
+msgstr "Подтверждено:"
+
+msgid "Baholarni saqlaş"
+msgstr "Сохранить оценки"
+
+#: .\templates\teacher\home.html:8
+msgid "+ Yangi oraliq"
+msgstr "+ Новый контроль"
+
+#: .\templates\teacher\home.html:12
+msgid "Savollar manbai"
+msgstr "Источник вопросов"
+
+#: .\templates\teacher\home.html:12
+msgid "Sozlama"
+msgstr "Настройки"
+
+msgid "Guruhning barça savollari"
+msgstr "Все вопросы группы"
+
+#: .\templates\teacher\home.html:22
+msgid "daq."
+msgstr "мин."
+
+#: .\templates\teacher\home.html:22
+msgid "savol"
+msgstr "вопр."
+
+#: .\templates\teacher\home.html:23
+msgid "Yopiq"
+msgstr "Закрыт"
+
+#: .\templates\teacher\home.html:25
+msgid "Natijalar"
+msgstr "Результаты"
+
+msgid "Yopiş"
+msgstr "Закрыть"
+
+msgid "Oçiş"
+msgstr "Открыть"
+
+msgid "Hali oraliq yöq. «Yangi oraliq» tugmasini bosing."
+msgstr "Контролей пока нет. Нажмите «Новый контроль»."
+
+msgid "Savollarni yuklaş"
+msgstr "Загрузка вопросов"
+
+msgid "Savollarni Excel dan yuklaş"
+msgstr "Загрузка вопросов из Excel"
+
+msgid "Sizga guruh biriktirilmagan. Administrator bilan boğlaning."
+msgstr "За вами не закреплена группа. Свяжитесь с администратором."
+
+msgid ""
+"Ustunlar: <b>matn_uz</b> (majburiy), matn_ru, matn_en, mavzu, qiyinlik "
+"(oson / örta / qiyin), faol (ha / yöq). Birinçi qator sarlavha bölsin. "
+"Javoblarni yoziş şart emas: talaba javobini AI özi tekşiradi, siz esa "
+"natijani tasdiqlaysiz."
+msgstr ""
+"Столбцы: <b>matn_uz</b> (обязательно), matn_ru, matn_en, mavzu, qiyinlik "
+"(oson / o'rta / qiyin), faol (ha / yo'q). Первая строка — заголовок. Писать "
+"ответы не обязательно: ответ студента проверит ИИ, а вы подтвердите "
+"результат."
+
+msgid "Yuklaş"
+msgstr "Загрузить"
+
+msgid "Savol guruhdan çiqarilsinmi?"
+msgstr "Убрать вопрос из группы?"
+
+msgid "Excel dan yuklaş"
+msgstr "Загрузить из Excel"
+
+msgid "Barça guruhlar"
+msgstr "Все группы"
+
+#: .\templates\teacher\questions.html:23
+msgid "Savol"
+msgstr "Вопрос"
+
+#: .\templates\teacher\questions.html:23
+msgid "Mavzu"
+msgstr "Тема"
+
+#: .\templates\teacher\questions.html:23
+msgid "Qiyinlik"
+msgstr "Сложность"
+
+msgid "Guruhdan çiqariş"
+msgstr "Убрать из группы"
+
+msgid "Sizning guruhlaringizga biriktirilgan savol yöq. Excel dan yuklang."
+msgstr "К вашим группам не привязано ни одного вопроса. Загрузите из Excel."
+
+#: .\templates\teacher\questions.html:45
+msgid "← Oldingi"
+msgstr "← Назад"
+
+#: .\templates\teacher\questions.html:47
+msgid "Keyingi →"
+msgstr "Далее →"
+
+#: .\templates\teacher\violation_detail.html:10
+msgid "Xulosa"
+msgstr "Итог"
+
+msgid "Buziliş yöq"
+msgstr "Нарушений нет"
+
+#: .\templates\teacher\violation_detail.html:18
+msgid "Vaqt"
+msgstr "Время"
+
+#: .\templates\teacher\violation_detail.html:18
+msgid "Turi"
+msgstr "Тип"
+
+#: .\templates\teacher\violation_detail.html:18
+msgid "Tafsilot"
+msgstr "Подробности"
+
+msgid "qoida buzilişlari"
+msgstr "нарушения правил"
+
+#: .\templates\teacher\violations.html:15
+msgid "Batafsil"
+msgstr "Подробнее"
+
+msgid "Hali uriniş yöq"
+msgstr "Попыток пока нет"
+
+msgid "Boşlaş"
+msgstr "Начать"
+
+msgid "Davom etiş"
+msgstr "Продолжить"
+
+msgid "Boşlanmagan"
+msgstr "Не начато"
+
+msgid "+ Band qöşiş"
+msgstr "+ Добавить пункт"
+
+msgid "Öçiriş"
+msgstr "Удалить"
+
+msgid "Yakuniy topşiriş"
+msgstr "Сдать окончательно"
+
+msgid "Yakuniy topşirilgaç, özgartirib bölmaydi. Topşiraymi?"
+msgstr "После сдачи изменить ответы нельзя. Сдать?"
+
+msgid "Nusxa qöyiş va köçiriş taqiqlangan"
+msgstr "Вставка и копирование запрещены"
+
+msgid "Javoblaringiz topşirilgan. Tahrirlaş yopilgan."
+msgstr "Ответы сданы. Редактирование закрыто."
+
+msgid "Javob boşqa oynada özgartirilgan. Sahifa yangilanadi."
+msgstr "Ответ изменён в другом окне. Страница обновится."
+
+msgid "Xatolik. Keyinroq urinib köring."
+msgstr "Ошибка. Повторите позже."
+
+msgid "Skrinşot taqiqlangan!"
+msgstr "Скриншоты запрещены!"
+
+msgid "Imtihon oynasidan çiqdingiz!"
+msgstr "Вы покинули окно экзамена!"
+
+msgid "Bu harakat qayd etildi va öqituvçiga körinadi."
+msgstr "Это действие зафиксировано и видно преподавателю."
+
+msgid ""
+"Diqqat: boşqa oyna yoki tabga ötsangiz, ekran 30 soniya qulflanadi va bu "
+"öqituvçiga körinadi."
+msgstr ""
+"Внимание: при переходе в другое окно или вкладку экран блокируется на 30 "
+"секунд, это видно преподавателю."
+
+msgid "Guruhingiz uçun savollar hali tayyor emas. öqituvçiga murojaat qiling."
+msgstr ""
+"Для вашей группы вопросы ещё не подготовлены. Обратитесь к преподавателю."
+
+msgid "Band soni çegarasiga yetdingiz."
+msgstr "Достигнут предел количества пунктов."
+
+msgid "Töplangan bal"
+msgstr "Набранные баллы"
+
+msgid "Özlaştiriş"
+msgstr "Освоение"
+
+msgid "Natijani köriş"
+msgstr "Посмотреть результат"
+
+msgid "Öqituvçi izohi"
+msgstr "Комментарий преподавателя"
+
+msgid "Bu oraliq yopilgan. Uni bajarib bölmaydi."
+msgstr "Этот контроль закрыт. Его нельзя пройти."
+
+#~ msgid "Chiqish"
+#~ msgstr "Выйти"
+
+#~ msgid "Ko'rish"
+#~ msgstr "Просмотр"
+
+#~ msgid "Baholash"
+#~ msgstr "Оценить"
+
+#~ msgid "Yopish"
+#~ msgstr "Закрыть"
+
+#~ msgid "Ochish"
+#~ msgstr "Открыть"
+
+#~ msgid "Javob bandini yozing"
+#~ msgstr "Впишите пункт ответа"
+
+#~ msgid "Oraliq yopilgan. Sahifa yangilanadi."
+#~ msgstr "Контроль закрыт. Страница обновится."
+
+#~ msgid "Skrinshot taqiqlangan!"
+#~ msgstr "Скриншоты запрещены!"
+
+#~ msgid "Maks. bal"
+#~ msgstr "Макс. балл"
+
+#~ msgid "O'qituvchi izohi"
+#~ msgstr "Комментарий преподавателя"
+
+#~ msgid "Boshlash"
+#~ msgstr "Начать"
+
+#~ msgid "Baholanmoqda"
+#~ msgstr "Оценивается"
+
+#~ msgid "Davom etish"
+#~ msgstr "Продолжить"
+
+#~ msgid "daqiqa"
+#~ msgstr "мин"
+
+#~ msgid "Jarayonda"
+#~ msgstr "В процессе"
+
+#~ msgid "Boshlanmagan"
+#~ msgstr "Не начато"
+
+#~ msgid "Qolgan vaqt"
+#~ msgstr "Осталось времени"
+
+#~ msgid "+ Band qo'shish"
+#~ msgstr "+ Добавить пункт"
+
+#~ msgid "O'chirish"
+#~ msgstr "Удалить"
+
+#~ msgid "Yakuniy topshirish"
+#~ msgstr "Сдать окончательно"
+
+#~ msgid "Aniq saqlaysizmi?"
+#~ msgstr "Вы точно хотите сохранить?"
+
+#~ msgid "Yakuniy topshirilgach, o'zgartirib bo'lmaydi. Topshiraymi?"
+#~ msgstr "После сдачи изменить ответы нельзя. Сдать?"
+
+#~ msgid "Saqlandi"
+#~ msgstr "Сохранено"
+
+#~ msgid "Avtosaqlandi"
+#~ msgstr "Автосохранено"
+
+#~ msgid "Saqlanmoqda..."
+#~ msgstr "Сохранение..."
+
+#~ msgid "Nusxa qo'yish va ko'chirish taqiqlangan"
+#~ msgstr "Вставка и копирование запрещены"
+
+#~ msgid "Javoblaringiz topshirilgan. Tahrirlash yopilgan."
+#~ msgstr "Ответы сданы. Редактирование закрыто."
+
+#~ msgid "Javob boshqa oynada o'zgartirilgan. Sahifa yangilanadi."
+#~ msgstr "Ответ изменён в другом окне. Страница обновится."
+
+#~ msgid "Xatolik. Keyinroq urinib ko'ring."
+#~ msgstr "Ошибка. Повторите позже."
+
+#~ msgid "band"
+#~ msgstr "пункт."
+
+#~ msgid "Imtihon oynasidan chiqdingiz!"
+#~ msgstr "Вы покинули окно экзамена!"
+
+#~ msgid "Ekran qulflandi. Qolgan vaqt:"
+#~ msgstr "Экран заблокирован. Осталось:"
+
+#~ msgid "Bu harakat qayd etildi va o'qituvchiga ko'rinadi."
+#~ msgstr "Это действие зафиксировано и видно преподавателю."
+
+#~ msgid ""
+#~ "Diqqat: boshqa oyna yoki tabga o'tsangiz, ekran 30 soniya qulflanadi va "
+#~ "bu o'qituvchiga ko'rinadi."
+#~ msgstr ""
+#~ "Внимание: при переходе в другое окно или вкладку экран блокируется на 30 "
+#~ "секунд, это видно преподавателю."
+
+#~ msgid ""
+#~ "Guruhingiz uchun savollar hali tayyor emas. o'qituvchiga murojaat qiling."
+#~ msgstr ""
+#~ "Для вашей группы вопросы ещё не подготовлены. Обратитесь к преподавателю."
+
+#~ msgid "Har bir qator - alohida band. Enter - keyingi qator."
+#~ msgstr "Каждая строка - отдельный пункт. Enter - следующая строка."
+
+#~ msgid "Band soni chegarasiga yetdingiz."
+#~ msgstr "Достигнут предел количества пунктов."
+
+#~ msgid "To'plangan bal"
+#~ msgstr "Набранные баллы"
+
+#~ msgid "O'zlashtirish"
+#~ msgstr "Освоение"
+
+#~ msgid "Natija"
+#~ msgstr "Результат"
+
+#~ msgid "Natijani ko'rish"
+#~ msgstr "Посмотреть результат"
+
+#~ msgid "Sizning javobingiz"
+#~ msgstr "Ваш ответ"
+
+#~ msgid "Orqaga"
+#~ msgstr "Назад"
+
+#~ msgid "belgi"
+#~ msgstr "симв."
+
+#~ msgid "Yopilgan"
+#~ msgstr "Закрыто"
+
+#~ msgid "Bu oraliq yopilgan. Uni bajarib bo'lmaydi."
+#~ msgstr "Этот контроль закрыт. Его нельзя пройти."

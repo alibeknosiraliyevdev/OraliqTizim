@@ -11,8 +11,8 @@ class QuestionBatch(BaseModel):
         related_name='question_batches')
 
     class Meta:
-        verbose_name = "Savollar to'plami (Excel)"
-        verbose_name_plural = "Savollar to'plamlari (Excel)"
+        verbose_name = "Savollar töplami (Excel)"
+        verbose_name_plural = "Savollar töplamlari (Excel)"
         ordering = ['-created_at']
 
     def __str__(self):
@@ -21,23 +21,23 @@ class QuestionBatch(BaseModel):
 class Question(BaseModel):
     class Difficulty(models.TextChoices):
         EASY = 'easy', 'Oson'
-        MEDIUM = 'medium', "O'rta"
+        MEDIUM = 'medium', "Örta"
         HARD = 'hard', 'Qiyin'
 
-    text_uz = models.TextField("Savol matni (o'zbekcha)")
-    text_ru = models.TextField("Savol matni (ruscha)", blank=True)
-    text_en = models.TextField("Savol matni (inglizcha)", blank=True)
+    text_uz = models.TextField("Savol matni (özbekça)")
+    text_ru = models.TextField("Savol matni (rusça)", blank=True)
+    text_en = models.TextField("Savol matni (inglizça)", blank=True)
     topic = models.CharField("Mavzu", max_length=100, blank=True)
     difficulty = models.CharField(
         "Qiyinlik", max_length=10, choices=Difficulty.choices, default=Difficulty.MEDIUM
     )
     is_active = models.BooleanField("Faol", default=True)
     reference_answer = models.TextField(
-        "Etalon javob / baholash mezoni (AI uchun)", blank=True)
+        "Etalon javob / baholaş mezoni (AI uçun)", blank=True)
     groups = models.ManyToManyField(
         'accounts.StudentGroup', related_name='questions', blank=True, verbose_name="Guruhlar")
     batches = models.ManyToManyField(
-        'QuestionBatch', related_name='questions', blank=True, verbose_name="Excel to'plamlar")
+        'QuestionBatch', related_name='questions', blank=True, verbose_name="Excel töplamlar")
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name="Muallif",

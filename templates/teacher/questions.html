@@ -1,15 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Savollar bazasi · OraliqTizim{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Savollar bazasi" %} · OraliqTizim{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
+  {% trans "Savol guruhdan çiqarilsinmi?" as t_confirm %}
   <div class="exam-head">
-    <h1 class="page-title">Savollar bazasi</h1>
-    <a class="btn btn-primary" href="{% url 'teacher_question_upload' %}">Excel dan yuklaş</a>
+    <h1 class="page-title">{% trans "Savollar bazasi" %}</h1>
+    <a class="btn btn-primary" href="{% url 'teacher_question_upload' %}">{% trans "Excel dan yuklaş" %}</a>
   </div>
 
   <form method="get" class="filter-row">
     <select name="group" onchange="this.form.submit()">
-      <option value="">Barça guruhlar</option>
+      <option value="">{% trans "Barça guruhlar" %}</option>
       {% for g in groups %}
         <option value="{{ g.id }}" {% if selected == g.id|stringformat:"s" %}selected{% endif %}>{{ g.name }}</option>
       {% endfor %}
@@ -18,7 +20,7 @@
 
   <div class="card">
     <table class="table">
-      <tr><th>Savol</th><th>Mavzu</th><th>Qiyinlik</th><th>Guruhlar</th><th></th></tr>
+      <tr><th>{% trans "Savol" %}</th><th>{% trans "Mavzu" %}</th><th>{% trans "Qiyinlik" %}</th><th>{% trans "Guruhlar" %}</th><th></th></tr>
       {% for q in page %}
       <tr>
         <td>{{ q.text_uz|truncatechars:90 }}</td>
@@ -27,22 +29,22 @@
         <td>{% for g in q.my_groups %}<span class="badge">{{ g.name }}</span> {% endfor %}</td>
         <td>
           <form method="post" action="{% url 'teacher_question_remove' q.id %}" class="inline-form"
-                onsubmit="return confirm('Savol guruhdan çiqarilsinmi?')">{% csrf_token %}
-            <button class="btn btn-outline" type="submit">Guruhdan çiqariş</button>
+                onsubmit="return confirm('{{ t_confirm|escapejs }}')">{% csrf_token %}
+            <button class="btn btn-outline" type="submit">{% trans "Guruhdan çiqariş" %}</button>
           </form>
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5">Sizning guruhlaringizga biriktirilgan savol yöq. Excel dan yuklang.</td></tr>
+      <tr><td colspan="5">{% trans "Sizning guruhlaringizga biriktirilgan savol yöq. Excel dan yuklang." %}</td></tr>
       {% endfor %}
     </table>
   </div>
 
   {% if page.has_other_pages %}
   <p>
-    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&group={{ selected }}">← Oldingi</a>{% endif %}
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&group={{ selected }}">{% trans "← Oldingi" %}</a>{% endif %}
     {{ page.number }} / {{ page.paginator.num_pages }}
-    {% if page.has_next %}<a href="?page={{ page.next_page_number }}&group={{ selected }}">Keyingi →</a>{% endif %}
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}&group={{ selected }}">{% trans "Keyingi →" %}</a>{% endif %}
   </p>
   {% endif %}
 {% endblock %}

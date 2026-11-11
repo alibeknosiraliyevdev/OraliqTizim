@@ -1,71 +1,114 @@
 {% extends "base.html" %}
-{% block title %}Baholaş · OraliqTizim{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Baholaş" %} · OraliqTizim{% endblock %}
 {% block sidebar %}{% include "teacher/_sidebar.html" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">{{ attempt.student.get_full_name|default:attempt.student.username }}
-  <span>· {{ attempt.exam.title }} · jami {{ max_total|floatformat:"-2" }} ball</span>
-</h1>
-<p><a href="{% url 'teacher_attempts' attempt.exam_id %}">← Röyxatga qaytiş</a> ·
-  <a href="{% url 'teacher_violation_detail' attempt.id %}">Qoida buzilişlari</a>
-</p>
+  <h1 class="page-title">
+    {{ attempt.student.get_full_name|default:attempt.student.username }}
+    <span>· {{ attempt.exam.title }} · {{ max_total|floatformat:"-2" }} {% trans "ball" %}</span>
+  </h1>
+  <p>
+    <a href="{% url 'teacher_attempts' attempt.exam_id %}">{% trans "← Röyxatga qaytiş" %}</a>
+    ·
+    <a href="{% url 'teacher_violation_detail' attempt.id %}">{% trans "Buzilişlar" %}</a>
+  </p>
 
-{% if not can_grade %}
-<div class="banner">Talaba hali topşirmagan. Baholaş topşirilgandan keyin mumkin.</div>
-{% endif %}
-
-{% if can_grade and ai_on %}
-<p class="muted">AI faqat taklif beradi. Baho siz <b>«Baholarni saqlaş»</b> ni bosganingizdan keyin qöyiladi.
-  Taklifni özgartirişingiz yoki özingiz baholaşingiz mumkin.</p>
-<form method="post" action="{% url 'teacher_ai_review' attempt.id %}" class="inline-form">
-  {% csrf_token %}
-  <button class="btn btn-outline" type="submit">AI bilan qayta tekşiriş</button>
-</form>
-{% endif %}
-
-<form method="post" style="margin-top:16px">
-  {% csrf_token %}
-  {% for r in rows %}
-  <div class="card">
-    <div class="card-header">
-      <span>{{ forloop.counter }}. {{ r.text }}</span>
-      <span class="q-points">{{ r.limit|floatformat:"-2" }} ball</span>
+  {% if not can_grade %}
+    <div class="banner">
+      {% trans "Talaba hali topşirmagan. Baholaş topşirilgandan keyin mumkin." %}
     </div>
-    <div class="card-body">
-      {% if r.answer.items %}
-      {% for it in r.answer.items %}<div class="ans-text">{{ it }}</div>{% endfor %}
-      {% else %}
-      <p class="muted">Javob yozilmagan</p>
-      {% endif %}
+  {% endif %}
 
-      {% if r.ai %}
-      <div class="ai-box">
-        <b>AI taklifi:</b>
-        {% if r.ai.status == 'done' %}
-        {{ r.ai.suggested_score|floatformat:"-2" }} / {{ r.limit|floatformat:"-2" }} — {{ r.ai.feedback }}
+  {% if can_grade %}
+    {% if ai_on %}
+      <p class="muted">
+        {% trans "AI faqat taklif beradi. Baho siz «Baholarni saqlaş» ni bosganingizdan keyin qöyiladi." %}
+      </p>
+      <form method="post" action="{% url 'teacher_ai_review' attempt.id %}"
+            class="inline-form">
+        {% csrf_token %}
+        <button class="btn btn-outline" type="submit">
+          {% trans "AI bilan qayta tekşiriş" %}
+        </button>
+      </form>
+    {% endif %}
+  {% endif %}
+
+  <form method="post" style="margin-top:16px">
+    {% csrf_token %}
+    {% for r in rows %}
+    <div class="card">
+      <div class="card-header">
+        <span>{{ forloop.counter }}. {{ r.text }}</span>
+        <span class="q-points">{{ r.limit|floatformat:"-2" }} {% trans "ball" %}</span>
+      </div>
+      <div class="card-body">
+
+        {% if r.answer.items %}
+          {% for it in r.answer.items %}
+            <div class="ans-text">{{ it }}</div>
+          {% endfor %}
+        {% else %}
+          <p class="muted">{% trans "Javob yozilmagan" %}</p>
         {% endif %}
-        {% if r.ai.status == 'pending' %}tekşirilmoqda... (sahifani yangilang){% endif %}
-        {% if r.ai.status == 'failed' %}AI tekşira olmadi, özingiz baholang.{% endif %}
-      </div>
-      {% endif %}
 
-      <div class="grade-row">
-        <label>Ball (0–{{ r.limit|floatformat:"-2" }})<br>
-          <input type="text" name="score_{{ r.answer.id }}" value="{{ r.score }}" class="score-input" {% if not
-            can_grade %}disabled{% endif %}>
-        </label>
-        <label class="grow">Izoh<br>
-          <input type="text" name="comment_{{ r.answer.id }}" value="{{ r.comment }}" maxlength="1000" {% if not
-            can_grade %}disabled{% endif %}>
-        </label>
-      </div>
+        {% if r.ai %}
+          <div class="ai-box">
+            <b>{% trans "AI taklifi:" %}</b>
+            {% if r.ai.status == 'done' %}
+              {{ r.ai.suggested_score|floatformat:"-2" }}
+              / {{ r.limit|floatformat:"-2" }}
+              — {{ r.ai.feedback }}
+            {% endif %}
+            {% if r.ai.status == 'pending' %}
+              {% trans "tekşirilmoqda... (sahifani yangilang)" %}
+            {% endif %}
+            {% if r.ai.status == 'failed' %}
+              {% trans "AI tekşira olmadi, özingiz baholang." %}
+            {% endif %}
+          </div>
+        {% endif %}
 
-      {% if r.prefilled %}<p class="muted">Maydonlar AI taklifi bilan töldirilgan, hali tasdiqlanmagan.</p>{% endif %}
-      {% if r.grade %}<p class="muted">Tasdiqlangan: {{ r.grade.get_source_display }}</p>{% endif %}
-      {% if r.error %}<p class="err">{{ r.error }}</p>{% endif %}
+        <div class="grade-row">
+          <label>
+            {% trans "Ball" %} (0–{{ r.limit|floatformat:"-2" }})<br>
+            {% if can_grade %}
+              <input type="text" name="score_{{ r.answer.id }}"
+                     value="{{ r.score }}" class="score-input">
+            {% else %}
+              <input type="text" value="{{ r.score }}"
+                     class="score-input" disabled>
+            {% endif %}
+          </label>
+          <label class="grow">
+            {% trans "Izoh" %}<br>
+            {% if can_grade %}
+              <input type="text" name="comment_{{ r.answer.id }}"
+                     value="{{ r.comment }}" maxlength="1000">
+            {% else %}
+              <input type="text" value="{{ r.comment }}" disabled>
+            {% endif %}
+          </label>
+        </div>
+
+        {% if r.prefilled %}
+          <p class="muted">
+            {% trans "Maydonlar AI taklifi bilan töldirilgan, hali tasdiqlanmagan." %}
+          </p>
+        {% endif %}
+        {% if r.grade %}
+          <p class="muted">{% trans "Tasdiqlangan:" %} {{ r.grade.get_source_display }}</p>
+        {% endif %}
+        {% if r.error %}
+          <p class="err">{{ r.error }}</p>
+        {% endif %}
+
+      </div>
     </div>
-  </div>
-  {% endfor %}
+    {% endfor %}
 
-  {% if can_grade %}<button class="btn btn-primary" type="submit">Baholarni saqlaş</button>{% endif %}
-</form>
+    {% if can_grade %}
+      <button class="btn btn-primary" type="submit">{% trans "Baholarni saqlaş" %}</button>
+    {% endif %}
+  </form>
 {% endblock %}

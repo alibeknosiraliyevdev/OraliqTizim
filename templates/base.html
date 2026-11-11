@@ -1,12 +1,13 @@
-{% load static %}
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}OraliqTizim{% endblock %}</title>
   <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
   {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -14,15 +15,17 @@
 <header class="topbar">
   <div class="topbar-left">
     <div class="uni-block">
-      <img src="{% static 'img/logo.png' %}" alt="" class="brand-logo"
-           onerror="this.style.display='none'">
-      <div class="uni-name">
-        MUHAMMAD AL-XORAZMIY<br>
-        NOMIDAGI TOŞKENT AXBOROT<br>
-        TEXNOLOGIYALARI UNIVERSITETI
-      </div>
+      <a href="{% url 'home' %}">
+        <img src="{% static 'img/logo.png' %}" alt="" class="brand-logo"
+            onerror="this.style.display='none'">
+      </a>
+      <a href="{% url 'home' %}">
+        <div class="uni-name">
+          {% blocktrans trimmed %}MUHAMMAD AL-XORAZMIY<br>NOMIDAGI TOŞKENT AXBOROT<br>TEXNOLOGIYALARI UNIVERSITETI{% endblocktrans %}
+        </div>
+      </a>
     </div>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Menyu">
+    <button class="menu-toggle" id="menu-toggle" aria-label="{% trans 'Menyu' %}">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
            stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <path d="M3 5h18M3 10h12M3 15h18M3 20h12"/>
@@ -32,16 +35,16 @@
 
   <div class="topbar-right">
     {% if request.user.is_authenticated %}
-      {# URL nomi topilmasa sahifa yiqilmaydi, havola "#" böladi #}
+      {# URL nomi topilmasa sahifa yiqilmaydi, havola "#" bo'ladi #}
       {% url 'notifications' as notif_url %}
       {% url 'videos' as video_url %}
 
       <div class="server-time" id="server-time" data-server-s="{% now 'U' %}">
-        <small>Server vaqti</small>
+        <small>{% trans "Server vaqti" %}</small>
         <b id="server-time-val">--.--.---- | --:--</b>
       </div>
 
-      <a class="tb-icon" href="{{ notif_url|default:'#' }}" title="Bildirişnomalar">
+      <a class="tb-icon" href="{{ notif_url|default:'#' }}" title="{% trans 'Bildirişnomalar' %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/>
@@ -50,7 +53,7 @@
         {% if unread_count %}<span class="tb-badge">{{ unread_count }}</span>{% endif %}
       </a>
 
-      <a class="tb-icon" href="{{ video_url|default:'#' }}" title="Video">
+      <a class="tb-icon" href="{{ video_url|default:'#' }}" title="{% trans 'Video' %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="6" width="14" height="12" rx="2"/>
@@ -59,20 +62,44 @@
       </a>
 
       <div class="user">
-        <span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
-        ({{ request.user.get_role_display }})</span>
+        {% if request.user.is_authenticated %}
+          <div class="user-menu">
+            <button type="button" class="user-btn" id="user-btn" aria-haspopup="true" aria-expanded="false">
+              <span class="user-name">
+                <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+                <small>{{ request.user.get_role_display }}</small>
+              </span>
+              <span class="avatar">{{ request.user.username|slice:":1"|upper }}</span>
+            </button>
+            <div class="user-dropdown" id="user-dropdown" hidden>
+              <div class="user-dropdown-head">{{ request.user.get_full_name|default:request.user.username }}</div>
+              <a href="{% url 'profile_settings' %}">{% trans "Profil sozlamalari" %}</a>
+              {% if active_attempt %}
+                <a href="{% url 'student_exam' active_attempt.exam_id %}" class="menu-locked">
+                  {% trans "Oraliq davom etmoqda, çiqib bölmaydi" %}
+                </a>
+              {% else %}
+                <form method="post" action="{% url 'logout' %}">
+                  {% csrf_token %}
+                  <button type="submit">{% trans "Çiqiş" %}</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
       </div>
     {% endif %}
   </div>
+  
 </header>
 
 <div class="layout">
 
   <aside class="sidebar" id="sidebar">
-    <div class="menu-title">Menyu</div>
+    <div class="menu-title">{% trans "Menyu" %}</div>
     <nav>
       {% block sidebar %}
-        <a href="/" class="active">Boş sahifa</a>
+        <a href="/" class="active">{% trans "Böş sahifa" %}</a>
       {% endblock %}
     </nav>
   </aside>

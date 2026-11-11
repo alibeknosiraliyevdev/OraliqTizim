@@ -1,3 +1,2 @@
-<a href="{% url 'student_home' %}" class="active">{{ ui.my_exams }}</a>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}
-  <button type="submit" class="linklike">{{ ui.logout }}</button></form>
+{% load i18n %}
+<a href="{% url 'student_home' %}" class="active">{% trans "Oraliq nazoratlar" %}</a>

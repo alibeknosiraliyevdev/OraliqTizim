@@ -20,10 +20,10 @@ def visible_questions(user):
 
 class UploadForm(forms.Form):
     batch_name = forms.CharField(
-        label="To'plam nomi", max_length=200, required=False,
-        help_text="Oraliq yaratganda shu nom bo'yicha tanlaysiz. Bo'sh qoldirsangiz fayl nomi olinadi.")
+        label="Töplam nomi", max_length=200, required=False,
+        help_text="Oraliq yaratganda şu nom böyiça tanlaysiz. Böş qoldirsangiz fayl nomi olinadi.")
     groups = forms.ModelMultipleChoiceField(
-        queryset=None, widget=forms.CheckboxSelectMultiple, label="Qaysi guruhlar uchun")
+        queryset=None, widget=forms.CheckboxSelectMultiple, label="Qaysi guruhlar uçun")
     file = forms.FileField(label="Excel fayl (.xlsx)")
 
     def __init__(self, *args, user, **kwargs):
@@ -33,9 +33,9 @@ class UploadForm(forms.Form):
     def clean_file(self):
         f = self.cleaned_data['file']
         if not f.name.lower().endswith('.xlsx'):
-            raise forms.ValidationError("Faqat .xlsx fayl yuklash mumkin.")
+            raise forms.ValidationError("Faqat .xlsx fayl yuklaş mumkin.")
         if f.size > 2 * 1024 * 1024:
-            raise forms.ValidationError("Fayl 2 MB dan katta bo'lmasligi kerak.")
+            raise forms.ValidationError("Fayl 2 MB dan katta bölmasligi kerak.")
         return f
 
 
@@ -67,13 +67,13 @@ def question_upload(request):
                     f, user=request.user, groups=form.cleaned_data['groups'],
                     batch_name=form.cleaned_data['batch_name'] or f.name)
             except Exception:
-                messages.error(request, "Faylni o'qib bo'lmadi. Namuna shaklidagi .xlsx fayl yuklang.")
+                messages.error(request, "Faylni öqib bölmadi. Namuna şaklidagi .xlsx fayl yuklang.")
             else:
-                name = f"«{res.batch.name}» to'plami: " if res.batch else ""
+                name = f"«{res.batch.name}» töplami: " if res.batch else ""
                 messages.success(
                     request,
                     f"{name}yangi savollar {res.created}, mavjud savollar guruhga ulandi {res.linked}, "
-                    f"takrorlar o'tkazib yuborildi {res.skipped}.")
+                    f"takrorlar ötkazib yuborildi {res.skipped}.")
                 for n, msg in res.errors[:10]:
                     messages.warning(request, f"{n}-qator: {msg}")
                 return redirect('teacher_questions')
@@ -89,5 +89,5 @@ def question_remove(request, pk):
     """Savolni o'qituvchining guruhlaridan chiqaradi (boshqa guruhlarda qoladi)."""
     q = get_object_or_404(visible_questions(request.user), pk=pk)
     q.groups.remove(*teacher_groups(request.user))
-    messages.success(request, "Savol guruhdan chiqarildi.")
+    messages.success(request, "Savol guruhdan çiqarildi.")
     return redirect('teacher_questions')

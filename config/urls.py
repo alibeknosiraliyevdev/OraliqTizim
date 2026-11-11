@@ -18,11 +18,14 @@ from django.contrib import admin
 from django.urls import path, include
 from apps.base.views import home
 from django.contrib.auth.views import LoginView
+from apps.accounts.views import profile_settings, SafeLogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/login/', LoginView.as_view(redirect_authenticated_user=True), name='login'),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/profile/', profile_settings, name='profile_settings'),
+    path('accounts/logout/', SafeLogoutView.as_view(), name='logout'),
     path('student/', include('apps.exams.urls')),
     path('teacher/questions/', include('apps.bank.teacher_urls')),
     path('teacher/', include('apps.exams.teacher_urls')),

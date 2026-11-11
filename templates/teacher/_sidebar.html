@@ -1,6 +1,5 @@
+{% load i18n %}
 <a href="{% url 'teacher_home' %}"
-   class="{% if 'question' not in request.resolver_match.url_name %}active{% endif %}">Oraliq nazoratlar</a>
+   class="{% if 'question' not in request.resolver_match.url_name %}active{% endif %}">{% trans "Oraliq nazoratlar" %}</a>
 <a href="{% url 'teacher_questions' %}"
-   class="{% if 'question' in request.resolver_match.url_name %}active{% endif %}">Savollar bazasi</a>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}
-  <button type="submit" class="linklike">Çiqiş</button></form>
+   class="{% if 'question' in request.resolver_match.url_name %}active{% endif %}">{% trans "Savollar bazasi" %}</a>

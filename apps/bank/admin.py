@@ -48,7 +48,7 @@ class QuestionAdmin(admin.ModelAdmin):
             obj.created_by = request.user
         super().save_model(request, obj, form, change)
 
-    @admin.action(description="Tanlangan savollarni barcha guruhlarga ulash")
+    @admin.action(description="Tanlangan savollarni barça guruhlarga ulaş")
     def attach_to_all_groups(self, request, queryset):
         groups = StudentGroup.objects.all()
         for q in queryset:
@@ -69,16 +69,16 @@ class QuestionAdmin(admin.ModelAdmin):
                 try:
                     result = import_questions(form.cleaned_data['file'], user=request.user)
                 except Exception:
-                    messages.error(request, "Faylni o'qib bo'lmadi. Namuna shaklidagi .xlsx fayl yuklang.")
+                    messages.error(request, "Faylni öqib bölmadi. Namuna şaklidagi .xlsx fayl yuklang.")
                 else:
                     messages.success(
                         request,
-                        f"Yuklandi: {result.created}, o'tkazib yuborildi (takror): {result.skipped}")
+                        f"Yuklandi: {result.created}, ötkazib yuborildi (takror): {result.skipped}")
                     for n, msg in result.errors[:10]:
                         messages.warning(request, f"{n}-qator: {msg}")
                 return redirect('..')
         else:
             form = ExcelImportForm()
         context = {**self.admin_site.each_context(request), 'form': form,
-                   'title': "Savollarni Excel dan yuklash", 'opts': self.model._meta}
+                   'title': "Savollarni Excel dan yuklaş", 'opts': self.model._meta}
         return render(request, 'admin/bank/question/import_excel.html', context)
