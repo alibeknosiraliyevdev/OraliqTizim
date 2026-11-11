@@ -6,7 +6,7 @@ Universitet uchun yozma oraliq nazorat tizimi. Talaba o'z guruhining savol bazas
 
 **Talaba**
 
-- LMS ID (login) va parol bilan kiradi, captcha va OneID bilan kirish ham ulangan (ixtiyoriy).
+- LMS ID (login) va parol bilan kiradi
 - Faqat o'z guruhiga ochilgan oraliqlarni ko'radi.
 - Savollar guruhning savol bazasidan tasodifiy tanlanadi va talabaga biriktirib qo'yiladi (sahifani yangilasa ham o'zgarmaydi).
 - Har savolga bitta katta maydonda javob yozadi, javob har 30 soniyada avtomatik saqlanadi.
@@ -51,7 +51,6 @@ Muhim: brauzer tomonidagi bloklar **qisman himoya va qayd**, mutlaq nazorat emas
 | Frontend           | Django shablonlari, oddiy JavaScript (`exam.js`, `app.js`), CSS |
 | AI                 | Google Gemini API (`google-genai`)                                |
 | Excel              | `openpyxl`                                                        |
-| Captcha, OneID     | Google reCAPTCHA v2, OneID (`requests`)                           |
 
 ## Arxitektura
 
@@ -63,7 +62,7 @@ OraliqTizim/
 ├── config/            sozlamalar (settings.py) va manzillar (urls.py)
 ├── apps/
 │   ├── base/          umumiy model, rolga qarab yo'naltirish, alifbo o'tkazish skripti
-│   ├── accounts/      foydalanuvchi, guruh, kirish (captcha, OneID), profil sozlamalari
+│   ├── accounts/      foydalanuvchi, guruh, kirish (LMS parol), profil sozlamalari
 │   ├── bank/          savollar bazasi, Excel yuklash, ustozning "Savollar bazasi"
 │   └── exams/         oraliq, urinish, javob, baho, AI, qoida buzilishlari
 ├── templates/         HTML sahifalar (student/, teacher/, registration/, accounts/)
@@ -103,17 +102,9 @@ AI_ENABLED=False
 GEMINI_API_KEY=
 AI_MODEL=gemini-3.5-flash
 AI_THINKING_LEVEL=low
-
-RECAPTCHA_SITE_KEY=
-RECAPTCHA_SECRET_KEY=
-
-ONEID_CLIENT_ID=
-ONEID_CLIENT_SECRET=
-ONEID_SCOPE=
-ONEID_REDIRECT_URI=http://127.0.0.1:8000/accounts/oneid/callback/
 ```
 
-`AI_ENABLED`, captcha va OneID kalitlari bo'sh qolsa, tegishli imkoniyat o'chiq turadi. `SECRET_KEY` uchun tasodifiy uzun qator yarating:
+`AI_ENABLED`kalitlari bo'sh qolsa, tegishli imkoniyat o'chiq turadi. `SECRET_KEY` uchun tasodifiy uzun qator yarating:
 
 ```powershell
 python -c "import secrets; print(secrets.token_urlsafe(50))"
@@ -161,10 +152,7 @@ Etalon javob yozish shart emas: AI savolni o'zi tahlil qilib baholaydi. Xatoli q
 python manage.py check                     # sozlamalarni tekshirish
 python manage.py test                      # testlarni ishga tushirish
 python manage.py import_questions data\savollar_namuna.xlsx    # terminaldan savol yuklash
-python apps\base\alphabet.py --dry-run templates               # yangi alifboga o'tkazishni sinash
 ```
-
-`alphabet.py` shablonlarda faqat ko'rinadigan matnni yangi alifboga (`o'`→`ö`, `g'`→`ğ`, `sh`→`ş`, `ch`→`ç`) o'tkazadi, Django teglari va HTML kodiga tegmaydi. Ishlatishdan oldin o'zgarishlarni Git'ga saqlab qo'ying.
 
 ## Joylashtirish bo'yicha eslatma
 
