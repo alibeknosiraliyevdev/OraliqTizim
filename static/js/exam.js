@@ -355,6 +355,112 @@
     timerEl.classList.toggle('low', left <= 300);
     if (left === 0 && !locked && !finishing) enqueue(finish);
   }
+  
+  // ====================== To'liq ekran (v2) ======================
+  console.log('exam.js: to\'liq ekran moduli yuklandi');
+  const rootEl = document.documentElement;
+  const fsSupported = !!(rootEl.requestFullscreen || rootEl.webkitRequestFullscreen);
+  const inFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  let gateFirst = true;
+
+  const gate = document.createElement('div');
+  gate.style.cssText =
+    'position:fixed;inset:0;z-index:100000;display:none;flex-direction:column;' +
+    'align-items:center;justify-content:center;gap:16px;background:rgba(15,23,42,.97);' +
+    'color:#fff;text-align:center;padding:24px;font:600 22px sans-serif';
+  document.body.appendChild(gate);
+
+  function mkButton(label, primary) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = primary
+      ? 'padding:12px 26px;border:0;border-radius:6px;background:#4f6bed;color:#fff;font:600 16px sans-serif;cursor:pointer'
+      : 'padding:8px 16px;border:1px solid #64748b;border-radius:6px;background:transparent;color:#cbd5e1;font:400 13px sans-serif;cursor:pointer';
+    return b;
+  }
+
+  function buildGate(first, errorText) {
+    gateFirst = first;
+    gate.innerHTML = '';
+    const title = document.createElement('div');
+    title.textContent = first
+      ? t('fs_title', "Oraliq to'liq ekranda o'tadi")
+      : t('fs_back_title', "To'liq ekrandan chiqdingiz");
+    const text = document.createElement('div');
+    text.style.cssText = 'font:400 15px sans-serif;max-width:460px;line-height:1.5;opacity:.9';
+    text.textContent = t('fs_text',
+      "Boshlash tugmasini bosing. To'liq ekrandan chiqsangiz, bu qayd etiladi va o'qituvchiga ko'rinadi.");
+    gate.append(title, text);
+
+    if (errorText) {                                   // sabab ekranda ko'rinadi
+      const err = document.createElement('div');
+      err.style.cssText = 'font:400 14px sans-serif;max-width:480px;color:#fecaca;line-height:1.5';
+      err.textContent = errorText;
+      gate.appendChild(err);
+    }
+
+    const btn = mkButton(first ? t('fs_btn', "To'liq ekranda boshlash")
+                               : t('fs_back_btn', "To'liq ekranga qaytish"), true);
+    btn.addEventListener('click', enterFullscreen);
+    gate.appendChild(btn);
+
+    if (errorText) {                                   // brauzer rad etsa, talaba qolib ketmaydi, lekin qayd etiladi
+      const skip = mkButton(t('fs_skip', "Baribir davom etish (qayd etiladi)"), false);
+      skip.addEventListener('click', () => {
+        gate.style.display = 'none';
+        showContent();
+        report('fullscreen_exit', 'rad etildi: ' + errorText.slice(0, 80));
+      });
+      gate.appendChild(skip);
+    }
+
+    gate.style.display = 'flex';
+    hideContent();                                     // savollar to'liq ekranga o'tguncha yopiq
+    btn.focus();
+  }
+
+  async function enterFullscreen() {
+    if (!fsSupported || document.fullscreenEnabled === false) {
+      buildGate(gateFirst, "Bu brauzer yoki oyna to'liq ekranga ruxsat bermaydi.");
+      return;
+    }
+    try {
+      const p = rootEl.requestFullscreen ? rootEl.requestFullscreen() : rootEl.webkitRequestFullscreen();
+      if (p && p.then) await p;
+      else await new Promise(r => setTimeout(r, 200));  // eski Safari: natija sinxron emas
+    } catch (e) {
+      console.error('to\'liq ekran xatosi:', e);
+      buildGate(gateFirst, "To'liq ekranni ochib bo'lmadi: " + (e && e.message ? e.message : e));
+      return;
+    }
+    if (!inFullscreen()) {
+      buildGate(gateFirst, "To'liq ekran ochilmadi. Brauzer ruxsat bermagan bo'lishi mumkin.");
+      return;
+    }
+    try {                                              // Esc ni qisqa bosishni ushlaydi (Chrome/Edge, HTTPS yoki localhost)
+      if (navigator.keyboard && navigator.keyboard.lock) {
+        navigator.keyboard.lock(['Escape']).catch(() => {});
+      }
+    } catch (e) { /* qo'llab-quvvatlanmaydi */ }
+    gate.style.display = 'none';
+    showContent();
+  }
+
+  function showGate(first) {
+    if (!fsSupported || locked) return;
+    buildGate(first, '');
+  }
+
+  function onFullscreenChange() {
+    if (locked || finishing || inFullscreen()) return;
+    report('fullscreen_exit', 'Esc/F11');              // o'qituvchi panelida ko'rinadi
+    showGate(false);
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+  if (!locked) showGate(true);                         // oraliq ochilganda birinchi oyna
 
   // ====================== Ishga tushirish ======================
   if (locked) {

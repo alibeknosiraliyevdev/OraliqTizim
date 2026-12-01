@@ -137,6 +137,7 @@ class ExamViolation(models.Model):
         DEVTOOLS = 'devtools', _('DevTools oçişga uriniş')
         RELOAD_LOCK = 'page_reload_during_lock', _('Qulf paytida sahifani yangiladi')
         RE_ENTRY = 're_entry', _('Oraliq sahifasiga qayta kirdi')
+        FULLSCREEN_EXIT = 'fullscreen_exit', "To'liq ekrandan chiqdi"
 
     attempt = models.ForeignKey(Attempt, on_delete=models.CASCADE, related_name='violations')
     kind = models.CharField(max_length=40, choices=Kind.choices)
